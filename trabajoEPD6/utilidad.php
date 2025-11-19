@@ -8,7 +8,7 @@ function limpiar_cadena($cadena){
 return trim($cadena);
 }
 function mensajeError($mensaje){
-    echo "<p style=\"color: red; font-weight: bold;\">$mensaje</p>";
+    echo '<p class="error">'.$mensaje.'</p>';
 }
 
 //Funcion para crear usuarios

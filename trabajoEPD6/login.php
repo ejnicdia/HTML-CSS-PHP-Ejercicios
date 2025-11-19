@@ -67,7 +67,7 @@ if (isset($_POST["login"])) {
             }
         } 
         if(filter_has_var(INPUT_GET, 'usuario_creado')){
-            echo '<p style="color:green; font-weight:bold;"> Usuario creado </p>';
+            echo '<p class="correcto"> Usuario creado </p>';
         }
         ?>
         <form action="#" method="POST"> 
