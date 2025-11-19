@@ -71,6 +71,10 @@ if (isset($_POST['actualizar'])) {
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
+        <!--<button type="button" onclick="header('Location: index.php')">Inicio</button>-->
+        <form action="index.php">
+            <input type="submit" value="Inicio">
+        </form>
         <h1>Perfil</h1>
         <?php
         if (!empty($mensaje)) {
