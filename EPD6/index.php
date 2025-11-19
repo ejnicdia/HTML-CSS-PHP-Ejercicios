@@ -13,6 +13,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edi
     <head>
         <meta charset="UTF-8">
         <title>Página principal</title>
+        <link href="style.css" rel="stylesheet">
     </head>
     <body>
         <h1>Página principal</h1>
