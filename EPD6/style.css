@@ -1,3 +1,26 @@
+body{
+    background-color: #ffffce;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+h1{
+    border: 1px black solid;
+    color: white;
+    padding: 2px 1px 0px;
+    background-color: yellowgreen;
+}
+
+h3{
+    color: black;
+    font-size: 1.3em;
+    text-decoration: underline;
+}
+
+li{
+    list-style-type: none;
+}
+
 .error{
     color: red;
     font-weight: bold;
@@ -7,3 +30,4 @@
     color:green;
     font-weight:bold;
 }
+

@@ -27,15 +27,15 @@ if (isset($_POST['enviar'])) {
     
     
     if (empty($nombre)) {
-        $errores[] = "el \"Nombre\" campo  no ha sido completado.";
+        $errores[] = "El campo \"Nombre\" no ha sido completado.";
     }
 
     if (empty($apellidos)) {
-        $errores[] = "el campo \"Apellidos\"  no ha sido completado.";
+        $errores[] = "El campo \"Apellidos\" no ha sido completado.";
     }
 
     if (empty($email)) {
-        $errores[] = "el \"Email\" campo  no ha sido completado.";
+        $errores[] = "El campo \"Email\" no ha sido completado.";
     } elseif (strpos($email, '@almacen.com') === false) {
         $errores[] = "El dominio deber ser @almacen.com para el campo \"Email\".";
     }
