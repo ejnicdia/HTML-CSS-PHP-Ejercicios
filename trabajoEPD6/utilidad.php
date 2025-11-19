@@ -1,0 +1,95 @@
+<?php
+
+//Constantes
+define('OPERARIO_ID', 2);
+
+//Funcion para preprocesar cadena
+function limpiar_cadena($cadena){
+return trim($cadena);
+}
+function mensajeError($mensaje){
+    echo "<p style=\"color: red; font-weight: bold;\">$mensaje</p>";
+}
+
+//Funcion para crear usuarios
+function crearUsuario($con,$email,$password_hash, $nombre, $apellidos ){
+    
+   
+    //preparo plantilla para consulta
+    $sql = "INSERT INTO usuario (email, password, nombre, apellidos, id_rol)
+            VALUES(?,?,?,?,?)";
+    //comprobación de sintaxis y optimización
+    $stmt = mysqli_prepare($con,$sql);
+    
+    if($stmt === false){
+        return "Error en la preparación de la consulta";
+    }
+    $var = 2;
+    //vinculacion de datos, rol operario por defecto
+    mysqli_stmt_bind_param($stmt, "ssssi", 
+            $email,
+            $password_hash,
+            $nombre,
+            $apellidos,
+            $var);
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta";
+    }
+}
+
+function selectUsuarioWhereEmail($con, $email){
+    
+    //anti Injeccion SQL, preparacion sentencia
+    
+    $sql= "SELECT id_usuario, email, password, nombre, apellidos, id_rol
+           From usuario
+           WHERE email=?";
+    
+    $stmt = mysqli_prepare($con, $sql);
+    
+    if( $stmt === false){
+        return null;
+    }
+    
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    
+    if(mysqli_stmt_execute($stmt)){
+        
+        $res = mysqli_stmt_get_result($stmt);
+        
+        $usuario = mysqli_fetch_assoc($res);
+        
+        mysqli_stmt_close($stmt);
+        
+        return $usuario;
+        
+    }else{
+        mysqli_stmt_close($stmt);
+        return null;
+    }
+}
+
+function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
+    $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE id_usuario = ?";
+    
+    $stmt = mysqli_prepare($con, $sql);
+    
+    if ($stmt ===false){
+        return false;
+    }
+    mysqli_stmt_bind_param($stmt, "ssi", $nombre,$apellidos,$id_usuario);
+    
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return false;
+    }
+        
+    
+}
