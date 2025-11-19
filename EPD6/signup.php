@@ -71,9 +71,7 @@ if (isset($_POST['enviar'])) {
     </head>
     <body>
         <header>
-            <form action="index.php" class="botonInicio">
-                <input type="submit" value="Inicio">
-            </form>
+            <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Regristro</h1>
         </header>
         

@@ -17,9 +17,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edi
     </head>
     <body>
         <header>
-            <form action="index.php" class="botonInicio">
-                <input type="submit" value="Inicio">
-            </form>
+            <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Página principal</h1>
         </header>
         

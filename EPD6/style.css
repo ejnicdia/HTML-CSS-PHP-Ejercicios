@@ -33,24 +33,27 @@ li{
     font-weight:bold;
 }
 
-.botonInicio input{
-    height: 74px;    
-
+.botonInicio{
+    height: 72px;
+    width: 72px; 
     font-size: 26px;
     background-color: green;
     color: white; 
+    border: 1px solid black;
+    align-content: center;
+    text-decoration: none;
     
     position: absolute;
     left: 12px;
     top: 12px;
 }
 
-.botonInicio input:hover{
+.botonInicio:hover{
     background-color: #006666;
     color: white; 
 }
 
-.botonInicio input:active{
+.botonInicio:active{
     background-color: #ccffcc;
     color: black; 
 }

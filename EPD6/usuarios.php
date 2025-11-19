@@ -73,9 +73,7 @@ if (isset($_POST['actualizar'])) {
     <body>
         <!--<button type="button" onclick="header('Location: index.php')">Inicio</button>-->
         <header>
-            <form action="index.php" class="botonInicio">
-                <input type="submit" value="Inicio">
-            </form>
+            <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Perfil</h1>
         </header>
             
