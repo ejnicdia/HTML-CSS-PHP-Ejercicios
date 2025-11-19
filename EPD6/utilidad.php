@@ -1,7 +1,9 @@
 <?php
 
 //Constantes
+define('ADMINISTRATIVO_ID', 1);
 define('OPERARIO_ID', 2);
+define('ADMINISTRADOR_ID', 3);
 
 //Funcion para preprocesar cadena
 function limpiar_cadena($cadena){
@@ -24,14 +26,15 @@ function crearUsuario($con,$email,$password_hash, $nombre, $apellidos ){
     if($stmt === false){
         return "Error en la preparación de la consulta";
     }
-    $var = 2;
+    
+    $rol = ADMINISTRATIVO_ID;
     //vinculacion de datos, rol operario por defecto
     mysqli_stmt_bind_param($stmt, "ssssi", 
             $email,
             $password_hash,
             $nombre,
             $apellidos,
-            $var);
+            $rol);
     if(mysqli_stmt_execute($stmt)){
         mysqli_stmt_close($stmt);
         return true;

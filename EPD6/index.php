@@ -24,7 +24,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edi
         <?php
         if (filter_has_var(INPUT_GET, 'error') &&
                 $_GET['error'] == 'rolnopermitido') {
-            echo '<p style="color:red, font-weight:bold;"> No puedes acceder con tus permisos actuales</p>';
+            echo '<p class="error"> No puedes acceder con tus permisos actuales</p>';
         }
         ?>
         <h3>Menú</h3>
