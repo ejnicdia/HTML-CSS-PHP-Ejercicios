@@ -72,10 +72,13 @@ if (isset($_POST['actualizar'])) {
     </head>
     <body>
         <!--<button type="button" onclick="header('Location: index.php')">Inicio</button>-->
-        <form action="index.php">
-            <input type="submit" value="Inicio">
-        </form>
-        <h1>Perfil</h1>
+        <header>
+            <form action="index.php" class="botonInicio">
+                <input type="submit" value="Inicio">
+            </form>
+            <h1>Perfil</h1>
+        </header>
+            
         <?php
         if (!empty($mensaje)) {
             echo '<p style="color:green; font-weight:bold;">' . $mensaje . '</p>';

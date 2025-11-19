@@ -16,7 +16,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edi
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
-        <h1>Página principal</h1>
+        <header>
+            <form action="index.php" class="botonInicio">
+                <input type="submit" value="Inicio">
+            </form>
+            <h1>Página principal</h1>
+        </header>
+        
         <?php
         if (filter_has_var(INPUT_GET, 'error') &&
                 $_GET['error'] == 'rolnopermitido') {

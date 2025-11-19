@@ -70,7 +70,13 @@ if (isset($_POST['enviar'])) {
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
-        <h1> Regristro </h1>
+        <header>
+            <form action="index.php" class="botonInicio">
+                <input type="submit" value="Inicio">
+            </form>
+            <h1>Regristro</h1>
+        </header>
+        
         <?php
         if (!empty($errores)) {
             foreach ($errores as $error) {

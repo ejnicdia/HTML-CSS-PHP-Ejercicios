@@ -60,7 +60,13 @@ if (isset($_POST["login"])) {
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
-        <h1>Iniciar Sesión</h1>
+        <header>
+            <form action="index.php" class="botonInicio">
+                <input type="submit" value="Inicio">
+            </form>
+            <h1>Iniciar Sesión</h1>
+        </header>
+        
         <?php 
         if(!empty($errores)){
             foreach ($errores as $error){

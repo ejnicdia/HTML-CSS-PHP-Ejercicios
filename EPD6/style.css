@@ -4,11 +4,13 @@ body{
     text-align: center;
 }
 
-h1{
+header{
+    height: 80px;
     border: 1px black solid;
     color: white;
-    padding: 2px 1px 0px;
     background-color: yellowgreen;
+    margin-bottom: 10px;
+    
 }
 
 h3{
@@ -31,3 +33,14 @@ li{
     font-weight:bold;
 }
 
+.botonInicio input{
+    height: 80px;    
+
+    font-size: 30px;
+    background-color: green;
+    color: white; 
+    
+    position: absolute;
+    left: 8px;
+    top: 8px;
+}
