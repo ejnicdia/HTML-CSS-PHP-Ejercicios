@@ -30,17 +30,19 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edi
         }
         ?>
         <h3>Menú</h3>
-        <ul>
-            <li><a href="usuarios.php">Perfil</a></li>
-            <?php
-            if ($_SESSION['id_rol'] == 2 || $_SESSION['id_rol'] == 3):
-                ?>
-                <li><a href="productos.php">Productos</a></li>
-                <li><a href="carrito.php">Carrito</a></li>
+        <nav>
+            <ul>
+                <li><a href="usuarios.php">Perfil</a></li>
                 <?php
-            endif;
-            ?>
-            <li><a href="logout.php">Cerrar Sesión</a></li>
-        </ul>
+                if ($_SESSION['id_rol'] == 2 || $_SESSION['id_rol'] == 3):
+                    ?>
+                    <li><a href="productos.php">Productos</a></li>
+                    <li><a href="carrito.php">Carrito</a></li>
+                    <?php
+                endif;
+                ?>
+                <li><a href="logout.php">Cerrar Sesión</a></li>
+            </ul>
+        </nav>
     </body>
 </html>
