@@ -29,12 +29,16 @@ if (isset($_POST['actualizar'])) {
 
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_UNSAFE_RAW));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_UNSAFE_RAW));
-
+    
+    /*  
+    if (empty($email)) {
+        $errores[''] = "El campo \"Email\" no ha sido completado.";
+    }//*/
     if (empty($nombre)) {
-        $errores[] = "Nombre vacío";
+        $errores['nombre'] = "Nombre vacío";
     }
     if (empty($apellidos)) {
-        $errores[] = "Apellidos vacío";
+        $errores['apellidos'] = "Apellidos vacío";
     }
 
     if (empty($errores)) {
@@ -68,21 +72,25 @@ if (isset($_POST['crearOperario'])) {
     $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'newPass_verificacionOperario', FILTER_UNSAFE_RAW));
 
     if (empty($nombre)) {
-        $errores[] = "El campo \"Nombre\" no ha sido completado.";
+        $errores['newNombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
     }
 
     if (empty($apellidos)) {
-        $errores[] = "El campo \"Apellidos\" no ha sido completado.";
+        $errores['newApellidosOperario'] = "El campo \"Apellidos\" no ha sido completado.";
     }
 
     if (empty($email)) {
-        $errores[] = "El campo \"Email\" no ha sido completado.";
+        $errores['newEmailOperario'] = "El campo \"Email\" no ha sido completado.";
     } elseif (strpos($email, '@almacen.com') === false) {
-        $errores[] = "El dominio deber ser @almacen.com para el campo \"Email\".";
+        $errores['newEmailOperario'] = "El dominio deber ser @almacen.com para el campo \"Email\".";
     }
-
+    
+    if(empty($pass)){
+        $errores['newPassOperario'] = 'El campo "Contrase&ntilde;a no ha sido completado.';
+    }
+    
     if ($pass !== $pass_verificacion) {
-        $errores[] = "Las contraseñas no coinciden";
+        $errores['newPass_verificacionOperario'] = "Las contrase&ntilde;as no coinciden.";
     }
 
     if (empty($errores)) {
@@ -106,15 +114,15 @@ if (isset($_POST['actualizarOperario'])) {
     $email = limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_UNSAFE_RAW));
 
     if (empty($nombre)) {
-        $errores[] = "El campo \"Nombre\" no ha sido completado.";
+        $errores['nombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
     }
 
     if (empty($apellidos)) {
-        $errores[] = "El campo \"Apellidos\" no ha sido completado.";
+        $errores['apellidosOperario'] = "El campo \"Apellidos\" no ha sido completado.";
     }
 
     if (empty($email)) {
-        $errores[] = "El campo \"Email\" no ha sido completado.";
+        $errores['emailOperario'] = "El campo \"Email\" no ha sido completado.";
     }
 
     if (empty($errores)) {
@@ -166,13 +174,23 @@ if (isset($_POST['actualizarOperario'])) {
             <div>
                 <label for="nombre">Nombre:</label>
                 <input type="text" id="nombre" name="nombre" 
-                       value="<?php echo htmlspecialchars($nombre_form); ?>">
+                       value="<?php echo htmlspecialchars($nombre_form); ?>"
+                       <?php 
+                       if(isset($errores["nombre"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
             </div>
             <br>
             <div>
                 <label for="apellidos">Apellidos:</label>
                 <input type="text" id="apellidos" name="apellidos" 
-                       value="<?php echo htmlspecialchars($apellidos_form); ?>">
+                       value="<?php echo htmlspecialchars($apellidos_form); ?>"
+                       <?php 
+                       if(isset($errores["apellidos"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
             </div>
             <br>
             <div>
@@ -188,27 +206,52 @@ if (isset($_POST['actualizarOperario'])) {
             <form action="usuarios.php" method="POST">
                 <div>
                     <label for="newEmailOperario">Email:</label>
-                    <input type="email" id="newEmailOperario" name="newEmailOperario" />
+                    <input type="email" id="newEmailOperario" name="newEmailOperario"
+                       <?php 
+                       if(isset($errores["newEmailOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newNombreOperario">Nombre:</label>
-                    <input type="text" id="newNombreOperario" name="newNombreOperario" />
+                    <input type="text" id="newNombreOperario" name="newNombreOperario" 
+                       <?php 
+                       if(isset($errores["newNombreOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newApellidosOperario">Apellidos:</label>
-                    <input type="text" id="newApellidosOperario" name="newApellidosOperario" />
+                    <input type="text" id="newApellidosOperario" name="newApellidosOperario" 
+                       <?php 
+                       if(isset($errores["newApellidosOperario"])){
+                           echo 'class="inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="pass">Contraseña:</label>
-                    <input type="password" id="newPassOperario" name="newPassOperario">
+                    <input type="password" id="newPassOperario" name="newPassOperario"
+                       <?php 
+                       if(isset($errores["newPassOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
                 </div>
                 <br>
                 <div>
                     <label for="pass_verifacion">Repetir Contraseña:</label>
-                    <input type="password" id="newPass_verificacionOperario" name="newPass_verificacionOperario">
+                    <input type="password" id="newPass_verificacionOperario" name="newPass_verificacionOperario"
+                       <?php 
+                       if(isset($errores["newPass_verificacionOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
                 </div>
                 <br>
                 <div>
@@ -226,17 +269,32 @@ if (isset($_POST['actualizarOperario'])) {
             <form action="usuarios.php" method="POST">
                 <div>
                     <label for="emailOperario">Email:</label>
-                    <input type="email" id="emailOperario" name="emailOperario" />
+                    <input type="email" id="emailOperario" name="emailOperario" 
+                       <?php 
+                       if(isset($errores["emailOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="nombreOperario">Nombre:</label>
-                    <input type="text" id="nombreOperario" name="nombreOperario" />
+                    <input type="text" id="nombreOperario" name="nombreOperario" 
+                       <?php 
+                       if(isset($errores["nombreOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="apellidosOperario">Apellidos:</label>
-                    <input type="text" id="apellidosOperario" name="apellidosOperario" />
+                    <input type="text" id="apellidosOperario" name="apellidosOperario" 
+                       <?php 
+                       if(isset($errores["apellidosOperario"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>/>
                 </div>
                 <br>
                 <div>
