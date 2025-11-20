@@ -122,11 +122,7 @@ if (isset($_POST['actualizarOperario'])) {
         disDB($con);
 
         if ($exito) {
-            $mensaje = "Operador actualizado";
-            $_SESSION['nombre'] = $nombre;
-
-            $nombre_form = $nombre;
-            $apellidos_form = $apellidos;
+            $mensaje = "Operador actualizado";            
         } else {
             $errores[] = "Error actualizando el operador";
         }
