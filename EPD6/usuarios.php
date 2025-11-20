@@ -103,16 +103,18 @@ if (isset($_POST['actualizarOperario'])) {
 
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombreOperario', FILTER_UNSAFE_RAW));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidosOperario', FILTER_UNSAFE_RAW));
-    $correo= limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_UNSAFE_RAW));
-    
-    if(empty($correo)){
-        $errores[]="Correo vacío";
-    }
+    $email = limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_UNSAFE_RAW));
+
     if (empty($nombre)) {
-        $errores[] = "Nombre vacío";
+        $errores[] = "El campo \"Nombre\" no ha sido completado.";
     }
+
     if (empty($apellidos)) {
-        $errores[] = "Apellidos vacío";
+        $errores[] = "El campo \"Apellidos\" no ha sido completado.";
+    }
+
+    if (empty($email)) {
+        $errores[] = "El campo \"Email\" no ha sido completado.";
     }
 
     if (empty($errores)) {
@@ -122,7 +124,7 @@ if (isset($_POST['actualizarOperario'])) {
         disDB($con);
 
         if ($exito) {
-            $mensaje = "Operador actualizado";            
+            $mensaje = "Operador actualizado";
         } else {
             $errores[] = "Error actualizando el operador";
         }

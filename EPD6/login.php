@@ -43,7 +43,9 @@ if (isset($_POST["login"])) {
             $_SESSION['id_usuario'] = $usuario['id_usuario'];
             $_SESSION['email'] = $usuario['email'];
             $_SESSION['id_rol'] = $usuario['id_rol'];
-
+            
+            //setcookie("ultimoUsuario", $nombre_usuario, time() + 60 * 24 * 60 * 60);
+            
             header("Location: index.php");
 
             exit;
