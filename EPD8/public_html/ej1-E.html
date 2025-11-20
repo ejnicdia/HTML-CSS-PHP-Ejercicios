@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <script type="text/javascript">
+            const numeroPunt = prompt("Numero total de puntuaciones: ");
+            var i;
+            var vector = [];
+            var sum = 0;
+            var nivel = "";
+            document.write("<h1>Hola</h1>");
+
+            for (i = 0; i < numeroPunt; i++) {
+                vector[i] = parseInt(prompt("Añada una puntuacion (faltan " + (numeroPunt - i) + "): "));
+                sum += vector[i];
+                
+                if(vector[i] > 8 && vector[i] <= 10){
+                    nivel = "Excelente";
+                }else if(vector[i] > 6 && vector[i] <= 8){
+                    nivel = "Bueno";
+                }else if(vector[i] > 4 && vector[i] <= 6){
+                    nivel = "Regular";
+                }else if(vector[i] >= 0 && vector[i] <= 4){
+                    nivel = "Deficiente";
+                }else{
+                    nivel = "Error";
+                }
+                
+                document.write('<p>Puntuaci&oacute;n '+ (i + 1) +': ' + vector[i] + ' : "Nivel: ' + nivel + '"</p>');
+                //document.write("<p>Suma: " + sum + "</p>");
+            }
+            sum = sum/numeroPunt;
+            document.write("<p>La media es " + sum + ".</p>");
+
+            const max = Math.max(...vector);
+            const min = Math.min(...vector);
+            document.write("<p>El m&aacute;ximo es " + max + " y el m&iacute;nimo es " + min + ".</p>");
+            
+            
+            
+        </script>
+    </body>
+</html>
