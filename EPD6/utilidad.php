@@ -96,3 +96,33 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
         
     
 }
+
+function crearOperario($con,$email,$password_hash, $nombre, $apellidos){
+    
+   
+    //preparo plantilla para consulta
+    $sql = "INSERT INTO usuario (email, password, nombre, apellidos, id_rol)
+            VALUES(?,?,?,?,?)";
+    //comprobación de sintaxis y optimización
+    $stmt = mysqli_prepare($con,$sql);
+    
+    if($stmt === false){
+        return "Error en la preparación de la consulta";
+    }
+    
+    $rol = OPERARIO_ID;
+    //vinculacion de datos, rol operario por defecto
+    mysqli_stmt_bind_param($stmt, "ssssi", 
+            $email,
+            $password_hash,
+            $nombre,
+            $apellidos,
+            $rol);
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta";
+    }
+}
