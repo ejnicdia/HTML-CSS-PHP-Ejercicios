@@ -19,11 +19,11 @@ $errores = [];
 //Si existe un form con method=POST 
 if (isset($_POST['enviar'])) {
         
-    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_UNSAFE_RAW));
-    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_UNSAFE_RAW));
+    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING));
+    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_SANITIZE_NUMBER_INT));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
-    $pass = limpiar_cadena(filter_input(INPUT_POST, 'pass', FILTER_UNSAFE_RAW));
-    $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'pass_verificacion', FILTER_UNSAFE_RAW));
+    $pass = limpiar_cadena(filter_input(INPUT_POST, 'pass', FILTER_SANITIZE_STRING));
+    $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'pass_verificacion', FILTER_SANITIZE_STRING));
     
     
     if (empty($nombre)) {
