@@ -91,7 +91,7 @@ if (isset($_POST['crear'])) {
         <form method="POST">
             <div>
                 <label for="descripcion">Descripcion:</label>
-                <input type="email" id="descripcion" name="descripcion" 
+                <input type="text" id="descripcion" name="descripcion" 
                        <?php 
                        if(isset($errores["descripcion"])){
                            echo 'class = "inputError"';
