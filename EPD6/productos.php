@@ -25,10 +25,10 @@ if ($usuario === null) {
 
 if (isset($_POST['crear'])) {
 
-    $descripcion = limpiar_cadena(filter_input(INPUT_POST, 'descripcion', FILTER_UNSAFE_RAW));
-    $numPasil = limpiar_cadena(filter_input(INPUT_POST, 'numPasil', FILTER_UNSAFE_RAW));
+    $descripcion = limpiar_cadena(filter_input(INPUT_POST, 'descripcion', FILTER_SANITIZE_STRING));
+    $numPasil = limpiar_cadena(filter_input(INPUT_POST, 'numPasil', FILTER_SANITIZE_NUMBER_INT));
     $numEstant = limpiar_cadena(filter_input(INPUT_POST, 'numEstant', FILTER_SANITIZE_EMAIL));
-    $cantidad = limpiar_cadena(filter_input(INPUT_POST, 'cantidad', FILTER_UNSAFE_RAW));
+    $cantidad = limpiar_cadena(filter_input(INPUT_POST, 'cantidad', FILTER_SANITIZE_NUMBER_INT));
 
     if (empty($descripcion)) {
         $errores['descripcion'] = 'El campo "Descripcion" no ha sido completado.';

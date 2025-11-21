@@ -17,7 +17,7 @@ $errores =[];
 if (isset($_POST["login"])) {
 
     $email = limpiar_cadena(filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
-    $password = limpiar_cadena(filter_input(INPUT_POST, 'password', FILTER_UNSAFE_RAW));
+    $password = limpiar_cadena(filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING));
 
     if (empty($email)) {
         $errores[]="Campo \"Email\" debe rellenarse.";

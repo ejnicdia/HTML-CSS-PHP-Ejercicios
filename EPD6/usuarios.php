@@ -27,8 +27,8 @@ $email_form = $usuario['email'];
 
 if (isset($_POST['actualizar'])) {
 
-    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_UNSAFE_RAW));
-    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_UNSAFE_RAW));
+    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING));
+    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_SANITIZE_STRING));
     
     /*  
     if (empty($email)) {
@@ -65,11 +65,11 @@ if (isset($_POST['actualizar'])) {
 
 if (isset($_POST['crearOperario'])) {
 
-    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'newNombreOperario', FILTER_UNSAFE_RAW));
-    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'newApellidosOperario', FILTER_UNSAFE_RAW));
+    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'newNombreOperario', FILTER_SANITIZE_STRING));
+    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'newApellidosOperario', FILTER_SANITIZE_STRING));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'newEmailOperario', FILTER_SANITIZE_EMAIL));
-    $pass = limpiar_cadena(filter_input(INPUT_POST, 'newPassOperario', FILTER_UNSAFE_RAW));
-    $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'newPass_verificacionOperario', FILTER_UNSAFE_RAW));
+    $pass = limpiar_cadena(filter_input(INPUT_POST, 'newPassOperario', FILTER_SANITIZE_STRING));
+    $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'newPass_verificacionOperario', FILTER_SANITIZE_STRING));
 
     if (empty($nombre)) {
         $errores['newNombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
@@ -109,9 +109,9 @@ if (isset($_POST['crearOperario'])) {
 
 if (isset($_POST['actualizarOperario'])) {
 
-    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombreOperario', FILTER_UNSAFE_RAW));
-    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidosOperario', FILTER_UNSAFE_RAW));
-    $email = limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_UNSAFE_RAW));
+    $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombreOperario', FILTER_SANITIZE_STRING));
+    $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidosOperario', FILTER_SANITIZE_STRING));
+    $email = limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_SANITIZE_STRING));
 
     if (empty($nombre)) {
         $errores['nombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
