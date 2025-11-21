@@ -3,8 +3,63 @@
 
 //roles que tienen acceso
 $roles_permitidos=[2,3];
+
 //DEPENDENCIAS
 require_once 'seguridad.php';
+require_once 'config.php';
+require_once 'utilidad.php';
+
+$errores = [];
+$mensaje = "";
+
+$id_usuario = $_SESSION['id_usuario'];
+
+$con = conDB();
+$usuario = selectUsuarioWhereEmail($con, $_SESSION['email']);
+disDB($con);
+
+if ($usuario === null) {
+    header("Location: logout.php");
+    exit;
+}
+
+if (isset($_POST['crearOperario'])) {
+
+    $descripcion = limpiar_cadena(filter_input(INPUT_POST, 'descripcion', FILTER_UNSAFE_RAW));
+    $numPasil = limpiar_cadena(filter_input(INPUT_POST, 'numPasil', FILTER_UNSAFE_RAW));
+    $numEstant = limpiar_cadena(filter_input(INPUT_POST, 'numEstant', FILTER_SANITIZE_EMAIL));
+    $cantidad = limpiar_cadena(filter_input(INPUT_POST, 'cantidad', FILTER_UNSAFE_RAW));
+
+    if (empty($descripcion)) {
+        $errores['descripcion'] = 'El campo "Descripcion" no ha sido completado.';
+    }
+
+    if (empty($numPasil)) {
+        $errores['numPasil'] = 'El campo "Numero de pasillo" no ha sido completado.';
+    }
+
+    if (empty($numEstant)) {
+        $errores['numEstant'] = 'El campo "Numero de estanteria" no ha sido completado.';
+    }
+    
+    if(empty($cantidad)){
+        $errores['cantidad'] = 'El campo "Cantidad" no ha sido completado.';
+    }
+
+    if (empty($errores)) {
+        
+        $con = conDB();
+
+        $validacion = crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad);
+        disDB($con);
+        
+        if($validacion){
+            $mensaje = "Producto creado con exito";
+        }else{
+            $errores[] = "Error actualizando el perfil";
+        }
+    }
+}
 
 ?>
 <html>
@@ -33,7 +88,7 @@ require_once 'seguridad.php';
         ?>
         
         <h3>Crear producto</h3>
-        <form action="usuarios.php" method="POST">
+        <form method="POST">
             <div>
                 <label for="descripcion">Descripcion:</label>
                 <input type="email" id="descripcion" name="descripcion" 
@@ -77,6 +132,6 @@ require_once 'seguridad.php';
             <div>
                 <button type="submit" name="crear">Crear</button>
             </div>
-
+        </form>
     </body>
 </html>

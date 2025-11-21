@@ -126,3 +126,29 @@ function crearOperario($con,$email,$password_hash, $nombre, $apellidos){
         return "Error al ejecutar la consulta";
     }
 }
+
+function crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad){
+    //preparo plantilla para consulta
+    $sql = "INSERT INTO producto (descripcion, num_pasillo, num_estanteria, cantidad)
+            VALUES(?,?,?,?)";
+    //comprobación de sintaxis y optimización
+    $stmt = mysqli_prepare($con,$sql);
+    
+    if($stmt === false){
+        return "Error en la preparación de la consulta";
+    }
+    
+    //vinculacion de datos, rol operario por defecto
+    mysqli_stmt_bind_param($stmt, "siii", 
+            $descripcion, 
+            $numPasil, 
+            $numEstant, 
+            $cantidad);
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta";
+    }
+}

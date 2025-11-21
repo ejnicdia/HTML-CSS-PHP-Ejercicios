@@ -86,7 +86,7 @@ if (isset($_POST['crearOperario'])) {
     }
     
     if(empty($pass)){
-        $errores['newPassOperario'] = 'El campo "Contrase&ntilde;a no ha sido completado.';
+        $errores['newPassOperario'] = 'El campo "Contrase&ntilde;a" no ha sido completado.';
     }
     
     if ($pass !== $pass_verificacion) {
