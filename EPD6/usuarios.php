@@ -155,7 +155,7 @@ if (isset($_POST['actualizarOperario'])) {
 
         <?php
         if (!empty($mensaje)) {
-            echo '<p style="color:green; font-weight:bold;">' . $mensaje . '</p>';
+            echo '<p class="correcto"">' . $mensaje . '</p>';
         }
         if (!empty($errores)) {
             foreach ($errores as $error) {

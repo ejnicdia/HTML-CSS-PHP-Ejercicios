@@ -28,6 +28,11 @@ li{
     font-weight: bold;
 }
 
+.correcto {
+    color:green;
+    font-weight:bold;
+}
+
 .inputError{
     background-color: red; 
 }
