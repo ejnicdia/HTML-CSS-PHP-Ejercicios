@@ -23,7 +23,7 @@ if ($usuario === null) {
     exit;
 }
 
-if (isset($_POST['crearOperario'])) {
+if (isset($_POST['crear'])) {
 
     $descripcion = limpiar_cadena(filter_input(INPUT_POST, 'descripcion', FILTER_UNSAFE_RAW));
     $numPasil = limpiar_cadena(filter_input(INPUT_POST, 'numPasil', FILTER_UNSAFE_RAW));
