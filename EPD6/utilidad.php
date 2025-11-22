@@ -230,3 +230,26 @@ function listarProducto($con){
     
     return $salida;
 }
+
+function crearLog($con, $mensaje){
+        //preparo plantilla para consulta
+    $sql = "INSERT INTO logs (descripcion)
+            VALUES(?)";
+    //comprobación de sintaxis y optimización
+    $stmt = mysqli_prepare($con,$sql);
+    
+    if($stmt === false){
+        return "Error en la preparación de la consulta (crear el log)";
+    }
+    
+    //vinculacion de datos, descripcion del log
+    mysqli_stmt_bind_param($stmt, "s", 
+            $mensaje);
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta (crear el log)";
+    }
+}
