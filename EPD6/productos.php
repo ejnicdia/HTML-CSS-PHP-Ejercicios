@@ -109,11 +109,24 @@ if(isset($_POST['listar'])){
     $con = conDB();
     $listado = listarProducto($con);
     disDB($con);
-    $listadoCadena = "<p>";
-    foreach ($listado as $value) {
-        $listadoCadena .= $value."<br>";
+    $listadoCadena = "<table>"
+            . "<tr>"
+                . "<td>Id Producto</td>"
+                . "<td>Descripcion</td>"
+                . "<td>Numero pasilla</td>"
+                . "<td>Numero estanteria</td>"
+                . "<td>Cantidad</td>"
+            . "</tr>";
+    foreach ($listado as $array) {
+        $listadoCadena .= "<tr>";
+        foreach($array as $value){
+            $listadoCadena .= "<td>";
+            $listadoCadena .= $value;
+            $listadoCadena .= "</td>";
+        }
+        $listadoCadena .= "</tr>";
     }
-    $listadoCadena .= "</p>";
+    $listadoCadena .= "</table>";
 }
 ?>
 <html>
@@ -247,10 +260,15 @@ if(isset($_POST['listar'])){
             </div>
         </form>
         
-        <form>
+        <form method="POST">
             <div>
                 <input type="submit" name="listar" value="Listar">
             </div>
         </form>
+        
+        <?php
+            echo $listadoCadena;
+        ?>
+        
     </body>
 </html>

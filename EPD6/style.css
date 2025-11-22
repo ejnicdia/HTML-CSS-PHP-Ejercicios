@@ -23,6 +23,17 @@ li{
     list-style-type: none;
 }
 
+table{
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+td{
+    border: 1px black solid;
+    padding: 5px;
+}
+
 .error{
     color: red;
     font-weight: bold;
