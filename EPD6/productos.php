@@ -27,19 +27,19 @@ if (isset($_POST['crear'])) {
 
     $descripcion = limpiar_cadena(filter_input(INPUT_POST, 'descripcion', FILTER_SANITIZE_STRING));
     $numPasil = limpiar_cadena(filter_input(INPUT_POST, 'numPasil', FILTER_SANITIZE_NUMBER_INT));
-    $numEstant = limpiar_cadena(filter_input(INPUT_POST, 'numEstant', FILTER_SANITIZE_EMAIL));
+    $numEstant = limpiar_cadena(filter_input(INPUT_POST, 'numEstant', FILTER_SANITIZE_NUMBER_INT));
     $cantidad = limpiar_cadena(filter_input(INPUT_POST, 'cantidad', FILTER_SANITIZE_NUMBER_INT));
 
     if (empty($descripcion)) {
-        $errores['descripcion'] = 'El campo "Descripcion" no ha sido completado.';
+        $errores['descripcion'] = 'El campo "Descripci&oacute;n" no ha sido completado.';
     }
 
     if (empty($numPasil)) {
-        $errores['numPasil'] = 'El campo "Numero de pasillo" no ha sido completado.';
+        $errores['numPasil'] = 'El campo "N&uacute;mero de pasillo" no ha sido completado.';
     }
 
     if (empty($numEstant)) {
-        $errores['numEstant'] = 'El campo "Numero de estanteria" no ha sido completado.';
+        $errores['numEstant'] = 'El campo "N&uacute;mero de estanter&iacute;a" no ha sido completado.';
     }
     
     if(empty($cantidad)){
@@ -56,7 +56,50 @@ if (isset($_POST['crear'])) {
         if($validacion){
             $mensaje = "Producto creado con exito";
         }else{
-            $errores[] = "Error actualizando el perfil";
+            $errores[] = "Error creando el producto";
+        }
+    }
+}
+
+if (isset($_POST['modificar'])) {
+
+    $idModif = limpiar_cadena(filter_input(INPUT_POST, 'idModif', FILTER_SANITIZE_STRING));
+    $descripcionModif = limpiar_cadena(filter_input(INPUT_POST, 'descripcionModif', FILTER_SANITIZE_STRING));
+    $numPasilModif = limpiar_cadena(filter_input(INPUT_POST, 'numPasilModif', FILTER_SANITIZE_NUMBER_INT));
+    $numEstantModif = limpiar_cadena(filter_input(INPUT_POST, 'numEstantModif', FILTER_SANITIZE_NUMBER_INT));
+    $cantidadModif = limpiar_cadena(filter_input(INPUT_POST, 'cantidadModif', FILTER_SANITIZE_NUMBER_INT));
+
+    if (empty($idModif)) {
+        $errores['idModif'] = 'El campo "Id producto" no ha sido completado.';
+    }
+    
+    if (empty($descripcionModif)) {
+        $errores['descripcionModif'] = 'El campo "Descripci&oacute;n" no ha sido completado.';
+    }
+
+    if (empty($numPasilModif)) {
+        $errores['numPasilModif'] = 'El campo "N&uacute;mero de pasillo" no ha sido completado.';
+    }
+
+    if (empty($numEstantModif)) {
+        $errores['numEstantModif'] = 'El campo "N&uacute;mero de estanter&iacute;a" no ha sido completado.';
+    }
+    
+    if(empty($cantidadModif)){
+        $errores['cantidadModif'] = 'El campo "Cantidad" no ha sido completado.';
+    }
+
+    if (empty($errores)) {
+        
+        $con = conDB();
+
+        $validacion = modificarProducto($con, $idModif, $descripcionModif, $numPasilModif, $numEstantModif, $cantidadModif);
+        disDB($con);
+        
+        if($validacion){
+            $mensaje = "Producto modificado con exito";
+        }else{
+            $errores[] = "Error modificando el producto";
         }
     }
 }
@@ -90,7 +133,7 @@ if (isset($_POST['crear'])) {
         <h3>Crear producto</h3>
         <form method="POST">
             <div>
-                <label for="descripcion">Descripcion:</label>
+                <label for="descripcion">Descripci&oacute;n:</label>
                 <input type="text" id="descripcion" name="descripcion" 
                        <?php 
                        if(isset($errores["descripcion"])){
@@ -100,7 +143,7 @@ if (isset($_POST['crear'])) {
             </div>
             <br>
             <div>
-                <label for="numPasil">Numero de pasillo:</label>
+                <label for="numPasil">N&uacute;mero de pasillo:</label>
                 <input type="number" id="numPasil" name="numPasil" 
                        <?php 
                        if(isset($errores["numPasil"])){
@@ -110,7 +153,7 @@ if (isset($_POST['crear'])) {
             </div>
             <br>
             <div>
-                <label for="numEstant">Numero de estanteria:</label>
+                <label for="numEstant">N&uacute;mero de estanter&iacute;a:</label>
                 <input type="number" id="numEstant" name="numEstant" 
                        <?php 
                        if(isset($errores["numEstant"])){
@@ -131,6 +174,65 @@ if (isset($_POST['crear'])) {
             <br>
             <div>
                 <button type="submit" name="crear">Crear</button>
+            </div>
+        </form>
+        
+        <br>
+        
+        <h3>Modificar producto</h3>
+        <form method="POST">
+            <div>
+                <label for="idModif">Id producto:</label>
+                <input type="number" id="idModif" name="idModif" 
+                       <?php 
+                       if(isset($errores["idModif"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
+            </div>
+            <br>
+            <div>
+                <label for="descripcionModif">Descripci&oacute;n:</label>
+                <input type="text" id="descripcionModif" name="descripcionModif" 
+                       <?php 
+                       if(isset($errores["descripcionModif"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
+            </div>
+            <br>
+            <div>
+                <label for="numPasilModif">N&uacute;mero de pasillo:</label>
+                <input type="number" id="numPasilModif" name="numPasilModif" 
+                       <?php 
+                       if(isset($errores["numPasilModif"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
+            </div>
+            <br>
+            <div>
+                <label for="numEstantModif">N&uacute;mero de estanter&iacute;a:</label>
+                <input type="number" id="numEstantModif" name="numEstantModif" 
+                       <?php 
+                       if(isset($errores["numEstantModif"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
+            </div>
+            <br>
+            <div>
+                <label for="cantidadModif">Cantidad:</label>
+                <input type="number" id="cantidadModif" name="cantidadModif" 
+                       <?php 
+                       if(isset($errores["cantidadModif"])){
+                           echo 'class = "inputError"';
+                       }
+                       ?>>
+            </div>
+            <br>
+            <div>
+                <input type="submit" name="modificar" value="Modificar">
             </div>
         </form>
     </body>

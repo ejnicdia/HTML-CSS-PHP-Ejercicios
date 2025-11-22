@@ -152,3 +152,7 @@ function crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad){
         return "Error al ejecutar la consulta";
     }
 }
+
+function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cantidad){
+    
+}
