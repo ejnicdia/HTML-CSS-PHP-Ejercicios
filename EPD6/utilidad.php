@@ -165,6 +165,9 @@ function eliminarOtroUsuario($con, $email) {
     }
 }
 
+
+
+
 function crearOperario($con, $email, $password_hash, $nombre, $apellidos) {
 
 
@@ -296,6 +299,51 @@ function listarProducto($con) {
     $salida = mysqli_query($con, "SELECT * FROM producto");
 
     return $salida;
+}
+
+function eliminarProducto($con, $sku) {
+
+    //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
+    $sql = "SELECT id_rol FROM usuario WHERE email=?";
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
+        return "Error al comprobar el rol de la cuenta";
+    }
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    if (mysqli_stmt_execute($stmt)) {
+
+        $res = mysqli_stmt_get_result($stmt);
+
+        $id_rol = mysqli_fetch_assoc($res);
+        $id_rol = $id_rol["id_rol"];
+        mysqli_stmt_close($stmt);
+
+        if ($id_rol == 1) {
+
+            $sql = "DELETE FROM producto WHERE sku = ?";
+
+            $stmt = mysqli_prepare($con, $sql);
+
+            if ($stmt === false) {
+                return false;
+            }
+            mysqli_stmt_bind_param($stmt, "s", $sku);
+
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return "Este usuario no es operario";
+        }
+    } else {
+        mysqli_stmt_close($stmt);
+        return null;
+    }
 }
 
 function crearLog($con, $mensaje) {
