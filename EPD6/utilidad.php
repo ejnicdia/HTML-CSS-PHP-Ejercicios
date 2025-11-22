@@ -168,7 +168,6 @@ function eliminarOtroUsuario($con, $email) {
 function listarUsuarios($con) {
     $usuariosListados = "";
 
-
     $sql = "SELECT id_usuario, nombre, apellidos, email, id_rol FROM usuario";
     $stmt = mysqli_prepare($con, $sql);
     if ($stmt == false) {
@@ -181,27 +180,26 @@ function listarUsuarios($con) {
     $res = mysqli_stmt_get_result($stmt);
     $fila = mysqli_fetch_row($res);
     while ($fila !== NULL) {
-        
-        $usuariosListados.="<tr>"
-                        ."<td>$fila[0]</td>"
-                        ."<td>$fila[1]</td>"
-                        ."<td>$fila[2]</td>"
-                        ."<td>$fila[3]</td>";
-        if($fila[4]==1){
-            $usuariosListados.="<td>Usuario</td>";
-        }else if($fila[4]==2){
-            $usuariosListados.="<td>Operario</td>";
-        }else{
-            $usuariosListados.="<td>Administrador</td>";
+
+        $usuariosListados .= "<tr>"
+                . "<td>$fila[0]</td>"
+                . "<td>$fila[1]</td>"
+                . "<td>$fila[2]</td>"
+                . "<td>$fila[3]</td>";
+        if ($fila[4] == 1) {
+            $usuariosListados .= "<td>Usuario</td>";
+        } else if ($fila[4] == 2) {
+            $usuariosListados .= "<td>Operario</td>";
+        } else {
+            $usuariosListados .= "<td>Administrador</td>";
         }
-        
-        $usuariosListados.="</tr>";
-        
+
+        $usuariosListados .= "</tr>";
+
         $fila = mysqli_fetch_row($res);
     }
     mysqli_stmt_close($stmt);
 }
-
 
 function crearOperario($con, $email, $password_hash, $nombre, $apellidos) {
 
@@ -339,45 +337,21 @@ function listarProducto($con) {
 function eliminarProducto($con, $sku) {
 
     //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
-    $sql = "SELECT id_rol FROM usuario WHERE email=?";
+    $sql = "DELETE FROM producto WHERE sku = ?";
     $stmt = mysqli_prepare($con, $sql);
 
     if ($stmt === false) {
-        return "Error al comprobar el rol de la cuenta";
+        return false;
     }
-    mysqli_stmt_bind_param($stmt, "s", $email);
+
+    mysqli_stmt_bind_param($stmt, "s", $sku);
+
     if (mysqli_stmt_execute($stmt)) {
-
-        $res = mysqli_stmt_get_result($stmt);
-
-        $id_rol = mysqli_fetch_assoc($res);
-        $id_rol = $id_rol["id_rol"];
         mysqli_stmt_close($stmt);
-
-        if ($id_rol == 1) {
-
-            $sql = "DELETE FROM producto WHERE sku = ?";
-
-            $stmt = mysqli_prepare($con, $sql);
-
-            if ($stmt === false) {
-                return false;
-            }
-            mysqli_stmt_bind_param($stmt, "s", $sku);
-
-            if (mysqli_stmt_execute($stmt)) {
-                mysqli_stmt_close($stmt);
-                return true;
-            } else {
-                mysqli_stmt_close($stmt);
-                return false;
-            }
-        } else {
-            return "Este usuario no es operario";
-        }
+        return true;
     } else {
         mysqli_stmt_close($stmt);
-        return null;
+        return false;
     }
 }
 
