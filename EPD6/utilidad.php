@@ -93,6 +93,47 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
         mysqli_stmt_close($stmt);
         return false;
     }
+    
+    //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
+    $sql = "SELECT id_rol FROM usuario WHERE email=?";
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
+        return "Error al comprobar el rol de la cuenta";
+    }
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    if (mysqli_stmt_execute($stmt)) {
+
+        $res = mysqli_stmt_get_result($stmt);
+
+        $id_rol = mysqli_fetch_assoc($res);
+        $id_rol = $id_rol["id_rol"];
+        mysqli_stmt_close($stmt);
+        
+        if ($id_rol == 2) {
+            $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE email = ?";
+            $stmt = mysqli_prepare($con, $sql);
+            if ($stmt === false) {
+                echo 'Falla';
+                return "Error al eliminar la cuenta";
+            }
+
+            mysqli_stmt_bind_param($stmt, "sss", $nombre,$apellidos,$email);
+            
+            if (mysqli_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return "Este usuario no es operario";
+        }
+    } else {
+        mysqli_stmt_close($stmt);
+        return null;
+    }
         
     
 }
