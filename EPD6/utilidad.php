@@ -199,6 +199,7 @@ function listarUsuarios($con) {
         $fila = mysqli_fetch_row($res);
     }
     mysqli_stmt_close($stmt);
+    return $usuariosListados;
 }
 
 function crearOperario($con, $email, $password_hash, $nombre, $apellidos) {
