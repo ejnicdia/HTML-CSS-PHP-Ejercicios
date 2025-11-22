@@ -11,6 +11,7 @@ require_once 'utilidad.php';
 
 $errores = [];
 $mensaje = "";
+$listadoCadena = "";
 
 $id_usuario = $_SESSION['id_usuario'];
 
@@ -104,6 +105,16 @@ if (isset($_POST['modificar'])) {
     }
 }
 
+if(isset($_POST['listar'])){
+    $con = conDB();
+    $listado = listarProducto($con);
+    disDB($con);
+    $listadoCadena = "<p>";
+    foreach ($listado as $value) {
+        $listadoCadena .= $value."<br>";
+    }
+    $listadoCadena .= "</p>";
+}
 ?>
 <html>
     <head>
@@ -233,6 +244,12 @@ if (isset($_POST['modificar'])) {
             <br>
             <div>
                 <input type="submit" name="modificar" value="Modificar">
+            </div>
+        </form>
+        
+        <form>
+            <div>
+                <input type="submit" name="listar" value="Listar">
             </div>
         </form>
     </body>

@@ -181,17 +181,7 @@ function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cant
 
 function listarProducto($con){
     
-    $sql = mysqli_query($con, "SELECT * FROM producto");
+    $salida = mysqli_query($con, "SELECT * FROM producto");
     
-    if($stmt === false){
-        return "Error en la preparación de la consulta";
-    }
-    
-    if(mysqli_stmt_execute($stmt)){
-        mysqli_stmt_close($stmt);
-        return true;
-    }else{
-        mysqli_stmt_close($stmt);
-        return false;
-    }
+    return $salida;
 }
