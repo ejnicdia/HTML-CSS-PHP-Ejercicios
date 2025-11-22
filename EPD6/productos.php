@@ -1,8 +1,6 @@
 <?php
-
-
 //roles que tienen acceso
-$roles_permitidos=[2,3];
+$roles_permitidos = [2, 3];
 
 //DEPENDENCIAS
 require_once 'seguridad.php';
@@ -23,6 +21,9 @@ if ($usuario === null) {
     header("Location: logout.php");
     exit;
 }
+if (!isset($_SESSION['carrito'])) {
+    $_SESSION['carrito'] = [];
+}
 
 if (isset($_POST['crear'])) {
 
@@ -42,23 +43,26 @@ if (isset($_POST['crear'])) {
     if (empty($numEstant)) {
         $errores['numEstant'] = 'El campo "N&uacute;mero de estanter&iacute;a" no ha sido completado.';
     }
-    
-    if(empty($cantidad)){
+
+    if (empty($cantidad)) {
         $errores['cantidad'] = 'El campo "Cantidad" no ha sido completado.';
     }
 
     if (empty($errores)) {
-        
-        $con = conDB();
 
-        $validacion = crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad);
-        disDB($con);
-        
-        if($validacion){
-            $mensaje = "Producto creado con exito";
-        }else{
-            $errores[] = "Error creando el producto";
-        }
+        $operacion = [
+            'tipo' => 'alta',
+            'datos' => [
+                'descripcion' => $descripcion,
+                'numPasil' => $numPasil,
+                'numEstant' => $numEstant,
+                'cantidad' => $cantidad
+            ]
+        ];
+
+        $_SESSION['carrito'][] = $operacion;
+
+        $mensaje = "Solicitud de creación añadida al carrito.";
     }
 }
 
@@ -73,7 +77,7 @@ if (isset($_POST['modificar'])) {
     if (empty($idModif)) {
         $errores['idModif'] = 'El campo "Id producto" no ha sido completado.';
     }
-    
+
     if (empty($descripcionModif)) {
         $errores['descripcionModif'] = 'El campo "Descripci&oacute;n" no ha sido completado.';
     }
@@ -85,34 +89,37 @@ if (isset($_POST['modificar'])) {
     if (empty($numEstantModif)) {
         $errores['numEstantModif'] = 'El campo "N&uacute;mero de estanter&iacute;a" no ha sido completado.';
     }
-    
-    if(empty($cantidadModif)){
+
+    if (empty($cantidadModif)) {
         $errores['cantidadModif'] = 'El campo "Cantidad" no ha sido completado.';
     }
 
     if (empty($errores)) {
-        
-        $con = conDB();
+        $operacion = [
+            'tipo' => 'modificacion',
+            'datos' => [
+                'id' => $idModif,
+                'descripcion' => $descripcionModif,
+                'numPasil' => $numPasilModif,
+                'numEstant' => $numEstantModif,
+                'cantidad' => $cantidadModif
+            ]
+        ];
 
-        $validacion = modificarProducto($con, $idModif, $descripcionModif, $numPasilModif, $numEstantModif, $cantidadModif);
-        disDB($con);
-        
-        if($validacion){
-            $mensaje = "Producto modificado con exito";
-        }else{
-            $errores[] = "Error modificando el producto";
-        }
+        $_SESSION['carrito'][] = $operacion;
+
+        $mensaje = "Solicitud de modificación añadida al carrito.";
     }
 }
-
-if(isset($_POST['listar'])){
+//Listado
+if (isset($_POST['listar'])) {
     $con = conDB();
     $listado = listarProducto($con);
     disDB($con);
     $listadoCadena = "";
     foreach ($listado as $array) {
         $listadoCadena .= "<tr>";
-        foreach($array as $value){
+        foreach ($array as $value) {
             $listadoCadena .= "<td>";
             $listadoCadena .= $value;
             $listadoCadena .= "</td>";
@@ -121,7 +128,30 @@ if(isset($_POST['listar'])){
     }
     $listadoCadena .= "</table>";
 }
+//Borrado
+if (isset($_POST['borrar'])) {
+
+    $id_borrar = limpiar_cadena(filter_input(INPUT_POST, 'id_borrar', FILTER_SANITIZE_STRING));
+
+    if (empty($errores)) {
+
+        $operacion = [
+            'tipo' => 'borrado',
+            'datos' => [
+                'id_borrar' => $id_borrar
+            ]
+        ];
+        $_SESSION['carrito'][] = $operacion;
+
+        $mensaje = "Solicitud de borrado añadida al carrito";
+    }
+}
 ?>
+
+
+
+
+<!--La página empiza aquí -->
 <html>
     <head>
         <title>Productos</title>
@@ -135,7 +165,7 @@ if(isset($_POST['listar'])){
             <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Productos</h1>
         </header>
-        
+
         <?php
         if (!empty($mensaje)) {
             echo '<p class="correcto">' . $mensaje . '</p>';
@@ -146,129 +176,149 @@ if(isset($_POST['listar'])){
             }
         }
         ?>
-        
+
         <h3>Crear producto</h3>
         <form method="POST">
             <div>
                 <label for="descripcion">Descripci&oacute;n:</label>
                 <input type="text" id="descripcion" name="descripcion" 
-                       <?php 
-                       if(isset($errores["descripcion"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["descripcion"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="numPasil">N&uacute;mero de pasillo:</label>
                 <input type="number" id="numPasil" name="numPasil" 
-                       <?php 
-                       if(isset($errores["numPasil"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["numPasil"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="numEstant">N&uacute;mero de estanter&iacute;a:</label>
                 <input type="number" id="numEstant" name="numEstant" 
-                       <?php 
-                       if(isset($errores["numEstant"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["numEstant"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="cantidad">Cantidad:</label>
                 <input type="number" id="cantidad" name="cantidad" 
-                       <?php 
-                       if(isset($errores["cantidad"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["cantidad"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <button type="submit" name="crear">Crear</button>
             </div>
         </form>
-        
+
         <br>
-        
+
         <h3>Modificar producto</h3>
         <form method="POST">
             <div>
                 <label for="idModif">Id producto:</label>
                 <input type="number" id="idModif" name="idModif" 
-                       <?php 
-                       if(isset($errores["idModif"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["idModif"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="descripcionModif">Descripci&oacute;n:</label>
                 <input type="text" id="descripcionModif" name="descripcionModif" 
-                       <?php 
-                       if(isset($errores["descripcionModif"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["descripcionModif"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="numPasilModif">N&uacute;mero de pasillo:</label>
                 <input type="number" id="numPasilModif" name="numPasilModif" 
-                       <?php 
-                       if(isset($errores["numPasilModif"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["numPasilModif"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="numEstantModif">N&uacute;mero de estanter&iacute;a:</label>
                 <input type="number" id="numEstantModif" name="numEstantModif" 
-                       <?php 
-                       if(isset($errores["numEstantModif"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["numEstantModif"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <label for="cantidadModif">Cantidad:</label>
                 <input type="number" id="cantidadModif" name="cantidadModif" 
-                       <?php 
-                       if(isset($errores["cantidadModif"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                <?php
+                if (isset($errores["cantidadModif"])) {
+                    echo 'class = "inputError"';
+                }
+                ?>>
             </div>
             <br>
             <div>
                 <input type="submit" name="modificar" value="Modificar">
             </div>
         </form>
-        
+
         <form method="POST">
             <div>
                 <input type="submit" name="listar" value="Listar">
             </div>
         </form>
-        
+        <?php if ($_SESSION['id_rol'] == 3): ?>
+            <h3>Borrar Producto</h3>
+            <form method="POST">
+                <div>
+                    <label for="id_borrar">Id producto:</label>
+                    <input type="number" id="id_borrar" name="id_borrar" 
+                    <?php
+                    if (isset($errores["id_borrar"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>>
+                </div>
+                <br>
+                <div>
+                    <input type="submit" name="borrar" value="Borrar">
+                </div>
+            </form>
+            <br>
+        <?php endif; ?>
+
+
         <?php
-            echo '<table>'
-                ."<tr>"
-                . "<td>Id Producto</td>"
-                . "<td>Descripcion</td>"
-                . "<td>Numero pasilla</td>"
-                . "<td>Numero estanteria</td>"
-                . "<td>Cantidad</td>"
-            . "</tr>" . $listadoCadena . '</table>';
+        echo '<table>'
+        . "<tr>"
+        . "<td>Id Producto</td>"
+        . "<td>Descripcion</td>"
+        . "<td>Numero pasilla</td>"
+        . "<td>Numero estanteria</td>"
+        . "<td>Cantidad</td>"
+        . "</tr>" . $listadoCadena . '</table>';
         ?>
-        
+
     </body>
 </html>
