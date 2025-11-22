@@ -165,7 +165,42 @@ function eliminarOtroUsuario($con, $email) {
     }
 }
 
+function listarUsuarios($con) {
+    $usuariosListados = "";
 
+
+    $sql = "SELECT id_usuario, nombre, apellidos, email, id_rol FROM usuario";
+    $stmt = mysqli_prepare($con, $sql);
+    if ($stmt == false) {
+        return "Error en la consulta";
+    }
+    if (!mysqli_execute($stmt)) {
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta";
+    }
+    $res = mysqli_stmt_get_result($stmt);
+    $fila = mysqli_fetch_row($res);
+    while ($fila !== NULL) {
+        
+        $usuariosListados.="<tr>"
+                        ."<td>$fila[0]</td>"
+                        ."<td>$fila[1]</td>"
+                        ."<td>$fila[2]</td>"
+                        ."<td>$fila[3]</td>";
+        if($fila[4]==1){
+            $usuariosListados.="<td>Usuario</td>";
+        }else if($fila[4]==2){
+            $usuariosListados.="<td>Operario</td>";
+        }else{
+            $usuariosListados.="<td>Administrador</td>";
+        }
+        
+        $usuariosListados.="</tr>";
+        
+        $fila = mysqli_fetch_row($res);
+    }
+    mysqli_stmt_close($stmt);
+}
 
 
 function crearOperario($con, $email, $password_hash, $nombre, $apellidos) {
