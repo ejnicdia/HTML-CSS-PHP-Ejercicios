@@ -154,5 +154,27 @@ function crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad){
 }
 
 function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cantidad){
+    //preparo plantilla para consulta
+    $sql = "UPDATE producto SET descripcion = ?, num_pasillo = ?, num_estanteria = ?, cantidad = ? WHERE sku = ?";
+    //comprobación de sintaxis y optimización
+    $stmt = mysqli_prepare($con,$sql);
     
+    if($stmt === false){
+        return "Error en la preparación de la consulta";
+    }
+    
+    //vinculacion de datos, rol operario por defecto
+    mysqli_stmt_bind_param($stmt, "siiii", 
+            $descripcion, 
+            $numPasil, 
+            $numEstant, 
+            $cantidad,
+            $id);
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        return true;
+    }else{
+        mysqli_stmt_close($stmt);
+        return "Error al ejecutar la consulta";
+    }
 }
