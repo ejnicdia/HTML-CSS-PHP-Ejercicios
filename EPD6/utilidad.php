@@ -6,94 +6,78 @@ define('OPERARIO_ID', 2);
 define('ADMINISTRADOR_ID', 3);
 
 //Funcion para preprocesar cadena
-function limpiar_cadena($cadena){
-return trim($cadena);
+function limpiar_cadena($cadena) {
+    return trim($cadena);
 }
-function mensajeError($mensaje){
-    echo '<p class="error">'.$mensaje.'</p>';
+
+function mensajeError($mensaje) {
+    echo '<p class="error">' . $mensaje . '</p>';
 }
 
 //Funcion para crear usuarios
-function crearUsuario($con,$email,$password_hash, $nombre, $apellidos ){
-    
-   
+function crearUsuario($con, $email, $password_hash, $nombre, $apellidos) {
+
+
     //preparo plantilla para consulta
     $sql = "INSERT INTO usuario (email, password, nombre, apellidos, id_rol)
             VALUES(?,?,?,?,?)";
     //comprobación de sintaxis y optimización
-    $stmt = mysqli_prepare($con,$sql);
-    
-    if($stmt === false){
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
         return "Error en la preparación de la consulta";
     }
-    
+
     $rol = ADMINISTRATIVO_ID;
     //vinculacion de datos, rol operario por defecto
-    mysqli_stmt_bind_param($stmt, "ssssi", 
+    mysqli_stmt_bind_param($stmt, "ssssi",
             $email,
             $password_hash,
             $nombre,
             $apellidos,
             $rol);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return true;
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return "Error al ejecutar la consulta";
     }
 }
 
-function selectUsuarioWhereEmail($con, $email){
-    
+function selectUsuarioWhereEmail($con, $email) {
+
     //anti Injeccion SQL, preparacion sentencia
-    
-    $sql= "SELECT id_usuario, email, password, nombre, apellidos, id_rol
+
+    $sql = "SELECT id_usuario, email, password, nombre, apellidos, id_rol
            From usuario
            WHERE email=?";
-    
+
     $stmt = mysqli_prepare($con, $sql);
-    
-    if( $stmt === false){
+
+    if ($stmt === false) {
         return null;
     }
-    
+
     mysqli_stmt_bind_param($stmt, "s", $email);
-    
-    if(mysqli_stmt_execute($stmt)){
-        
+
+    if (mysqli_stmt_execute($stmt)) {
+
         $res = mysqli_stmt_get_result($stmt);
-        
+
         $usuario = mysqli_fetch_assoc($res);
-        
+
         mysqli_stmt_close($stmt);
-        
+
         return $usuario;
-        
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return null;
     }
 }
 
-function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
-    $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE id_usuario = ?";
-    
-    $stmt = mysqli_prepare($con, $sql);
-    
-    if ($stmt ===false){
-        return false;
-    }
-    mysqli_stmt_bind_param($stmt, "ssi", $nombre,$apellidos,$id_usuario);
-    
-    if(mysqli_stmt_execute($stmt)){
-        mysqli_stmt_close($stmt);
-        return true;
-    }else{
-        mysqli_stmt_close($stmt);
-        return false;
-    }
-    
+function actualizarUsuario($con, $id_usuario, $nombre, $apellidos) {
+
     //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
     $sql = "SELECT id_rol FROM usuario WHERE email=?";
     $stmt = mysqli_prepare($con, $sql);
@@ -109,8 +93,8 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
         $id_rol = mysqli_fetch_assoc($res);
         $id_rol = $id_rol["id_rol"];
         mysqli_stmt_close($stmt);
-        
-        if ($id_rol == 2) {
+
+        if ($id_rol == 1) {
             $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE email = ?";
             $stmt = mysqli_prepare($con, $sql);
             if ($stmt === false) {
@@ -118,8 +102,8 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
                 return "Error al eliminar la cuenta";
             }
 
-            mysqli_stmt_bind_param($stmt, "sss", $nombre,$apellidos,$email);
-            
+            mysqli_stmt_bind_param($stmt, "sss", $nombre, $apellidos, $email);
+
             if (mysqli_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -134,35 +118,78 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos){
         mysqli_stmt_close($stmt);
         return null;
     }
-        
-    
 }
 
-function crearOperario($con,$email,$password_hash, $nombre, $apellidos){
-    
-   
+function eliminarOtroUsuario($con, $email) {
+
+    //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
+    $sql = "SELECT id_rol FROM usuario WHERE email=?";
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
+        return "Error al comprobar el rol de la cuenta";
+    }
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    if (mysqli_stmt_execute($stmt)) {
+
+        $res = mysqli_stmt_get_result($stmt);
+
+        $id_rol = mysqli_fetch_assoc($res);
+        $id_rol = $id_rol["id_rol"];
+        mysqli_stmt_close($stmt);
+
+        if ($id_rol == 1) {
+
+            $sql = "DELETE FROM usuario WHERE email = ?";
+
+            $stmt = mysqli_prepare($con, $sql);
+
+            if ($stmt === false) {
+                return false;
+            }
+            mysqli_stmt_bind_param($stmt, "s", $email);
+
+            if (mysqli_stmt_execute($stmt)) {
+                mysqli_stmt_close($stmt);
+                return true;
+            } else {
+                mysqli_stmt_close($stmt);
+                return false;
+            }
+        } else {
+            return "Este usuario no es operario";
+        }
+    } else {
+        mysqli_stmt_close($stmt);
+        return null;
+    }
+}
+
+function crearOperario($con, $email, $password_hash, $nombre, $apellidos) {
+
+
     //preparo plantilla para consulta
     $sql = "INSERT INTO usuario (email, password, nombre, apellidos, id_rol)
             VALUES(?,?,?,?,?)";
     //comprobación de sintaxis y optimización
-    $stmt = mysqli_prepare($con,$sql);
-    
-    if($stmt === false){
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
         return "Error en la preparación de la consulta";
     }
-    
+
     $rol = OPERARIO_ID;
     //vinculacion de datos, rol operario por defecto
-    mysqli_stmt_bind_param($stmt, "ssssi", 
+    mysqli_stmt_bind_param($stmt, "ssssi",
             $email,
             $password_hash,
             $nombre,
             $apellidos,
             $rol);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return true;
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return "Error al ejecutar la consulta";
     }
@@ -185,7 +212,7 @@ function actualizarOperario($con, $email, $nombre, $apellidos) {
         $id_rol = mysqli_fetch_assoc($res);
         $id_rol = $id_rol["id_rol"];
         mysqli_stmt_close($stmt);
-        
+
         if ($id_rol == 2) {
             $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE email = ?";
             $stmt = mysqli_prepare($con, $sql);
@@ -194,8 +221,8 @@ function actualizarOperario($con, $email, $nombre, $apellidos) {
                 return "Error al eliminar la cuenta";
             }
 
-            mysqli_stmt_bind_param($stmt, "sss", $nombre,$apellidos,$email);
-            
+            mysqli_stmt_bind_param($stmt, "sss", $nombre, $apellidos, $email);
+
             if (mysqli_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 return true;
@@ -212,83 +239,83 @@ function actualizarOperario($con, $email, $nombre, $apellidos) {
     }
 }
 
-function crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad){
+function crearProducto($con, $descripcion, $numPasil, $numEstant, $cantidad) {
     //preparo plantilla para consulta
     $sql = "INSERT INTO producto (descripcion, num_pasillo, num_estanteria, cantidad)
             VALUES(?,?,?,?)";
     //comprobación de sintaxis y optimización
-    $stmt = mysqli_prepare($con,$sql);
-    
-    if($stmt === false){
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
         return "Error en la preparación de la consulta";
     }
-    
+
     //vinculacion de datos, rol operario por defecto
-    mysqli_stmt_bind_param($stmt, "siii", 
-            $descripcion, 
-            $numPasil, 
-            $numEstant, 
+    mysqli_stmt_bind_param($stmt, "siii",
+            $descripcion,
+            $numPasil,
+            $numEstant,
             $cantidad);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return true;
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return "Error al ejecutar la consulta";
     }
 }
 
-function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cantidad){
+function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cantidad) {
     //preparo plantilla para consulta
     $sql = "UPDATE producto SET descripcion = ?, num_pasillo = ?, num_estanteria = ?, cantidad = ? WHERE sku = ?";
     //comprobación de sintaxis y optimización
-    $stmt = mysqli_prepare($con,$sql);
-    
-    if($stmt === false){
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
         return "Error en la preparación de la consulta";
     }
-    
+
     //vinculacion de datos, rol operario por defecto
-    mysqli_stmt_bind_param($stmt, "siiii", 
-            $descripcion, 
-            $numPasil, 
-            $numEstant, 
+    mysqli_stmt_bind_param($stmt, "siiii",
+            $descripcion,
+            $numPasil,
+            $numEstant,
             $cantidad,
             $id);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return true;
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return false;
     }
 }
 
-function listarProducto($con){
-    
+function listarProducto($con) {
+
     $salida = mysqli_query($con, "SELECT * FROM producto");
-    
+
     return $salida;
 }
 
-function crearLog($con, $mensaje){
-        //preparo plantilla para consulta
+function crearLog($con, $mensaje) {
+    //preparo plantilla para consulta
     $sql = "INSERT INTO logs (descripcion)
             VALUES(?)";
     //comprobación de sintaxis y optimización
-    $stmt = mysqli_prepare($con,$sql);
-    
-    if($stmt === false){
+    $stmt = mysqli_prepare($con, $sql);
+
+    if ($stmt === false) {
         return "Error en la preparación de la consulta (crear el log)";
     }
-    
+
     //vinculacion de datos, descripcion del log
-    mysqli_stmt_bind_param($stmt, "s", 
+    mysqli_stmt_bind_param($stmt, "s",
             $mensaje);
-    if(mysqli_stmt_execute($stmt)){
+    if (mysqli_stmt_execute($stmt)) {
         mysqli_stmt_close($stmt);
         return true;
-    }else{
+    } else {
         mysqli_stmt_close($stmt);
         return "Error al ejecutar la consulta (crear el log)";
     }
