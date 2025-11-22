@@ -29,11 +29,11 @@ if (isset($_POST['actualizar'])) {
 
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_SANITIZE_STRING));
-    
-    /*  
-    if (empty($email)) {
-        $errores[''] = "El campo \"Email\" no ha sido completado.";
-    }//*/
+
+    /*
+      if (empty($email)) {
+      $errores[''] = "El campo \"Email\" no ha sido completado.";
+      }// */
     if (empty($nombre)) {
         $errores['nombre'] = "Nombre vacío";
     }
@@ -45,15 +45,21 @@ if (isset($_POST['actualizar'])) {
 
         $con = conDB();
         $exito = actualizarUsuario($con, $id_usuario, $nombre, $apellidos);
-        disDB($con);
 
         if ($exito) {
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha actualizado su usuario en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
+            disDB($con);
             $mensaje = "Perfil actualizado";
             $_SESSION['nombre'] = $nombre;
 
             $nombre_form = $nombre;
             $apellidos_form = $apellidos;
         } else {
+            disDB($con);
             $errores[] = "Error actualizando el perfil";
         }
     }
@@ -84,11 +90,11 @@ if (isset($_POST['crearOperario'])) {
     } elseif (strpos($email, '@almacen.com') === false) {
         $errores['newEmailOperario'] = "El dominio deber ser @almacen.com para el campo \"Email\".";
     }
-    
-    if(empty($pass)){
+
+    if (empty($pass)) {
         $errores['newPassOperario'] = 'El campo "Contrase&ntilde;a" no ha sido completado.';
     }
-    
+
     if ($pass !== $pass_verificacion) {
         $errores['newPass_verificacionOperario'] = "Las contrase&ntilde;as no coinciden.";
     }
@@ -99,10 +105,16 @@ if (isset($_POST['crearOperario'])) {
 
         $validacion = crearOperario($con, $email, $password_hash, $nombre, $apellidos);
 
-        disDB($con);
-
         if ($validacion === false) {
+            disDB($con);
             $errores[] = $validacion;
+        } else {
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha creado un operario con email:" . $email . " en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
+            disDB($con);
         }
     }
 }
@@ -129,13 +141,18 @@ if (isset($_POST['actualizarOperario'])) {
 
         $con = conDB();
         $exito = actualizarOperario($con, $email, $nombre, $apellidos);
-        disDB($con);
 
         if ($exito) {
             $mensaje = "Operador actualizado";
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha actualizado un operario con email:" . $email . " en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
         } else {
             $errores[] = "Error actualizando el operador";
         }
+        disDB($con);
     }
 }
 
@@ -160,11 +177,11 @@ if (isset($_POST['crearUsuario'])) {
     } elseif (strpos($email, '@almacen.com') === false) {
         $errores['newEmailUsuario'] = "El dominio deber ser @almacen.com para el campo \"Email\".";
     }
-    
-    if(empty($pass)){
+
+    if (empty($pass)) {
         $errores['newPassUsuario'] = 'El campo "Contrase&ntilde;a" no ha sido completado.';
     }
-    
+
     if ($pass !== $pass_verificacion) {
         $errores['newPass_verificacionUsuario'] = "Las contrase&ntilde;as no coinciden.";
     }
@@ -175,11 +192,16 @@ if (isset($_POST['crearUsuario'])) {
 
         $validacion = crearUsuario($con, $email, $password_hash, $nombre, $apellidos);
 
-        disDB($con);
-
         if ($validacion === false) {
             $errores[] = $validacion;
+        } else {
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha creado un usuario con email:" . $email . " en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
         }
+        disDB($con);
     }
 }
 
@@ -205,13 +227,18 @@ if (isset($_POST['actualizarUsuario'])) {
 
         $con = conDB();
         $exito = actualizarUsuario($con, $id_usuario, $nombre, $apellidos);
-        disDB($con);
 
         if ($exito) {
             $mensaje = "Usuario actualizado";
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha actualizado un usuario con email:" . $email . " en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
         } else {
             $errores[] = "Error actualizando el usuario";
         }
+        disDB($con);
     }
 }
 
@@ -227,16 +254,20 @@ if (isset($_POST['eliminarUsuario'])) {
 
         $con = conDB();
         $exito = eliminarOtroUsuario($con, $email);
-        disDB($con);
 
         if ($exito) {
             $mensaje = "Usuario eliminado";
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $log = "Usuario con ID:" . $id_usuario . " ha eliminado un usuario con email:" . $email . " en fecha:" . $fechaYHora;
+            //Añadimos el log
+            crearLog($con, $log);
         } else {
             $errores[] = "Error eliminando el usuario";
         }
+        disDB($con);
     }
 }
-
 ?>
 <html>
     <head>
@@ -274,8 +305,8 @@ if (isset($_POST['eliminarUsuario'])) {
                 <label for="nombre">Nombre:</label>
                 <input type="text" id="nombre" name="nombre" 
                        value="<?php echo htmlspecialchars($nombre_form); ?>"
-                       <?php 
-                       if(isset($errores["nombre"])){
+                       <?php
+                       if (isset($errores["nombre"])) {
                            echo 'class = "inputError"';
                        }
                        ?>>
@@ -285,8 +316,8 @@ if (isset($_POST['eliminarUsuario'])) {
                 <label for="apellidos">Apellidos:</label>
                 <input type="text" id="apellidos" name="apellidos" 
                        value="<?php echo htmlspecialchars($apellidos_form); ?>"
-                       <?php 
-                       if(isset($errores["apellidos"])){
+                       <?php
+                       if (isset($errores["apellidos"])) {
                            echo 'class = "inputError"';
                        }
                        ?>>
@@ -306,51 +337,51 @@ if (isset($_POST['eliminarUsuario'])) {
                 <div>
                     <label for="newEmailOperario">Email:</label>
                     <input type="email" id="newEmailOperario" name="newEmailOperario"
-                       <?php 
-                       if(isset($errores["newEmailOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newEmailOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newNombreOperario">Nombre:</label>
                     <input type="text" id="newNombreOperario" name="newNombreOperario" 
-                       <?php 
-                       if(isset($errores["newNombreOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newNombreOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newApellidosOperario">Apellidos:</label>
                     <input type="text" id="newApellidosOperario" name="newApellidosOperario" 
-                       <?php 
-                       if(isset($errores["newApellidosOperario"])){
-                           echo 'class="inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newApellidosOperario"])) {
+                        echo 'class="inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="pass">Contraseña:</label>
                     <input type="password" id="newPassOperario" name="newPassOperario"
-                       <?php 
-                       if(isset($errores["newPassOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                    <?php
+                    if (isset($errores["newPassOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>>
                 </div>
                 <br>
                 <div>
                     <label for="pass_verifacion">Repetir Contraseña:</label>
                     <input type="password" id="newPass_verificacionOperario" name="newPass_verificacionOperario"
-                       <?php 
-                       if(isset($errores["newPass_verificacionOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                    <?php
+                    if (isset($errores["newPass_verificacionOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>>
                 </div>
                 <br>
                 <div>
@@ -369,31 +400,31 @@ if (isset($_POST['eliminarUsuario'])) {
                 <div>
                     <label for="emailOperario">Email:</label>
                     <input type="email" id="emailOperario" name="emailOperario" 
-                       <?php 
-                       if(isset($errores["emailOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["emailOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="nombreOperario">Nombre:</label>
                     <input type="text" id="nombreOperario" name="nombreOperario" 
-                       <?php 
-                       if(isset($errores["nombreOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["nombreOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="apellidosOperario">Apellidos:</label>
                     <input type="text" id="apellidosOperario" name="apellidosOperario" 
-                       <?php 
-                       if(isset($errores["apellidosOperario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["apellidosOperario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
@@ -403,59 +434,59 @@ if (isset($_POST['eliminarUsuario'])) {
             </form>
 
         <?php } ?>
-            
-       <?php if ($_SESSION['id_rol'] === 3 || $_SESSION['id_rol'] === 2) { ?>
-            
+
+        <?php if ($_SESSION['id_rol'] === 3 || $_SESSION['id_rol'] === 2) { ?>
+
             <h2>Crear usuario</h2>
             <form action="usuarios.php" method="POST">
                 <div>
                     <label for="newEmailUsuario">Email:</label>
                     <input type="email" id="newEmailUsuario" name="newEmailUsuario"
-                       <?php 
-                       if(isset($errores["newEmailUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newEmailUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newNombreUsuario">Nombre:</label>
                     <input type="text" id="newNombreUsuario" name="newNombreUsuario" 
-                       <?php 
-                       if(isset($errores["newNombreUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newNombreUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="newApellidosUsuario">Apellidos:</label>
                     <input type="text" id="newApellidosUsuario" name="newApellidosUsuario" 
-                       <?php 
-                       if(isset($errores["newApellidosUsuario"])){
-                           echo 'class="inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["newApellidosUsuario"])) {
+                        echo 'class="inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="pass">Contraseña:</label>
                     <input type="password" id="newPassUsuario" name="newPassUsuario"
-                       <?php 
-                       if(isset($errores["newPassUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                    <?php
+                    if (isset($errores["newPassUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>>
                 </div>
                 <br>
                 <div>
                     <label for="pass_verifacion">Repetir Contraseña:</label>
                     <input type="password" id="newPass_verificacionUsuario" name="newPass_verificacionUsuario"
-                       <?php 
-                       if(isset($errores["newPass_verificacionUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>>
+                    <?php
+                    if (isset($errores["newPass_verificacionUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>>
                 </div>
                 <br>
                 <div>
@@ -463,37 +494,37 @@ if (isset($_POST['eliminarUsuario'])) {
                 </div>
 
             </form>
-            
+
             <h2>Editar usuario</h2>
             <form action="usuarios.php" method="POST">
                 <div>
                     <label for="emailUsuario">Email:</label>
                     <input type="email" id="emailUsuario" name="emailUsuario" 
-                       <?php 
-                       if(isset($errores["emailUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["emailUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="nombreUsuario">Nombre:</label>
                     <input type="text" id="nombreUsuario" name="nombreUsuario" 
-                       <?php 
-                       if(isset($errores["nombreUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["nombreUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
                     <label for="apellidosUsuario">Apellidos:</label>
                     <input type="text" id="apellidosUsuario" name="apellidosUsuario" 
-                       <?php 
-                       if(isset($errores["apellidosUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["apellidosUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
@@ -501,17 +532,17 @@ if (isset($_POST['eliminarUsuario'])) {
                 </div>
 
             </form>
-            
+
             <h2>Eliminar usuario</h2>
             <form action="usuarios.php" method="POST">
                 <div>
                     <label for="emailUsuario">Email:</label>
                     <input type="email" id="emailUsuario" name="emailUsuario" 
-                       <?php 
-                       if(isset($errores["emailUsuario"])){
-                           echo 'class = "inputError"';
-                       }
-                       ?>/>
+                    <?php
+                    if (isset($errores["emailUsuario"])) {
+                        echo 'class = "inputError"';
+                    }
+                    ?>/>
                 </div>
                 <br>
                 <div>
@@ -519,8 +550,8 @@ if (isset($_POST['eliminarUsuario'])) {
                 </div>
 
             </form>
-            
-       <?php } ?>
+
+        <?php } ?>
 
         <a href="index.php">Volver al Menú</a>
     </body>

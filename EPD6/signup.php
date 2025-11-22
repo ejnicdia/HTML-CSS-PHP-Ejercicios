@@ -50,12 +50,17 @@ if (isset($_POST['enviar'])) {
 
         $validacion = crearUsuario($con, $email, $password_hash, $nombre, $apellidos);
 
-        disDB($con);
-
         if ($validacion === true) {
             header("Location: login.php?usuario_creado=1");
+            //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+            $fechaYHora = date("Y-m-d H:i:s");
+            $mensaje = "Se ha regsitrado un usuario con email:".$email." en fecha:".$fechaYHora;
+            //Añadimos el log
+            crearLog($con, $mensaje);
+            disDB($con);
             exit;
         } else {
+            disDB($con);
             $errores[] = $validacion;
         }
     }
