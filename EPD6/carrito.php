@@ -139,10 +139,11 @@ if ($confirmacion) {
                                     if ($operacion['tipo'] == 'borrado') {
                                         echo "ID: " . $operacion['datos']['id_borrar'];
                                     } else {
-                                        echo "Desc: " . $operacion['datos']['descripcion'];
-                                        echo "Cant: " . $operacion['datos']['cantidad'];
-                                        if (isset($operacion['datos']['id']))
-                                        echo " (ID: " . $operacion['datos']['id'] . ")";
+                                        echo 'Desc: "' . $operacion['datos']['descripcion']. '". ';
+                                        echo 'Cant: ' . $operacion['datos']['cantidad'] . '. ';
+                                        if (isset($operacion['datos']['id'])){
+                                            echo " (ID: " . $operacion['datos']['id'] . "). ";
+                                        }
                                     }
                                     ?>
                                 </td>
