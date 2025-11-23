@@ -62,22 +62,30 @@ if ($confirmacion) {
         $tipo = $operacion['tipo'];
         $datos = $operacion['datos'];
         
+        $fechaYHora = date("Y-m-d H:i:s");
+
         if ($tipo === 'alta') {
             $resul = crearProducto($con, $datos['descripcion'], $datos['numPasil'], $datos['numEstant'], $datos['cantidad']);
+            $log = "Usuario con ID:" . $id_usuario . " ha realizado una operacion de ".$tipo." a un producto de descripcion:".$datos['descripcion']. " en fecha:" . $fechaYHora;
         }
         if ($tipo === 'modificacion') {
             $resul = modificarProducto($con, $datos['id'], $datos['descripcion'], $datos['numPasil'], $datos['numEstant'], $datos['cantidad']);
+            $log = "Usuario con ID:" . $id_usuario . " ha realizado una operacion de ".$tipo." a un producto de descripcion:".$datos['descripcion']. " en fecha:" . $fechaYHora;
         }
         if ($tipo === 'borrado') {
             $resul = eliminarProducto($con, $datos["id_borrar"]);
+            $log = "Usuario con ID:" . $id_usuario . " ha realizado una operacion de ".$tipo." a un producto de descripcion:".$datos['descripcion']. " en fecha:" . $fechaYHora;
         }
         if ($resul === false) {
             $problemas++;
             $errores[] = "Problemas en opercaión de $tipo";
-        }else{
+        } else {
             $mensaje = "Se han realizado las operaciones correctamente";
+
+            //Añadimos el log
+            crearLog($con, $log);
         }
-         $_SESSION['carrito'] = [];
+        $_SESSION['carrito'] = [];
     }
     disDB($con);
 }
@@ -92,7 +100,7 @@ if ($confirmacion) {
     </head>
     <body>
         <header>
-            
+
             <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Carrito</h1>
             <?php
@@ -139,9 +147,9 @@ if ($confirmacion) {
                                     if ($operacion['tipo'] == 'borrado') {
                                         echo "ID: " . $operacion['datos']['id_borrar'];
                                     } else {
-                                        echo 'Desc: "' . $operacion['datos']['descripcion']. '". ';
+                                        echo 'Desc: "' . $operacion['datos']['descripcion'] . '". ';
                                         echo 'Cant: ' . $operacion['datos']['cantidad'] . '. ';
-                                        if (isset($operacion['datos']['id'])){
+                                        if (isset($operacion['datos']['id'])) {
                                             echo " (ID: " . $operacion['datos']['id'] . "). ";
                                         }
                                     }
