@@ -328,10 +328,14 @@ function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cant
     }
 }
 
-function listarProducto($con) {
-
-    $salida = mysqli_query($con, "SELECT * FROM producto");
-
+function listarProducto($con, $buscar) {
+    
+    if(empty($buscar)){
+        $salida = mysqli_query($con, "SELECT * FROM producto");
+    }else{
+        $salida = mysqli_query($con, "SELECT * FROM producto WHERE descripcion = '$buscar'");
+    }
+    
     return $salida;
 }
 

@@ -9,7 +9,7 @@ require_once 'utilidad.php';
 
 $errores = [];
 $mensaje = "";
-$listadoCadena = "";
+$listadoVector = [];
 
 $id_usuario = $_SESSION['id_usuario'];
 
@@ -112,12 +112,12 @@ if (isset($_POST['modificar'])) {
     }
 }
 //Listado
-if (isset($_POST['listar'])) {
+if(isset($_POST["listar"]) || isset($_POST["paginacion"])){
     $con = conDB();
-    $listado = listarProducto($con);
+    $buscar = limpiar_cadena(filter_input(INPUT_POST, 'buscar', FILTER_SANITIZE_STRING));
+    $listado = listarProducto($con, $buscar);
     disDB($con);
-    $listadoCadena = '<table>'
-                . "<thead>"
+    $cabecera = "<thead>"
                     . "<tr>"
                         . "<th>Id Producto</th>"
                         . "<th>Descripcion</th>"
@@ -126,16 +126,23 @@ if (isset($_POST['listar'])) {
                         . "<th>Cantidad</td>"
                     . "</tr>"
                 . "</thead>";
+    $listadoVector = [];
+    $listadoCadena = "";
+    $index = 0;
     foreach ($listado as $array) {
-        $listadoCadena .= "<tr>";
+        $listadoCadena = "<tr>";
         foreach ($array as $value) {
             $listadoCadena .= "<td>";
             $listadoCadena .= $value;
             $listadoCadena .= "</td>";
         }
         $listadoCadena .= "</tr>";
+        $listadoVector[$index] = $listadoCadena;
+        $index++;
     }
-    $listadoCadena .= "</table>";
+    if(!isset($listadoVector[0])){
+        $listadoVector[0] = '<tr><td colspan = "5">No se han encontrado productos</td></tr>';
+    }
 }
 //Borrado
 if (isset($_POST['borrar'])) {
@@ -160,7 +167,7 @@ if (isset($_POST['borrar'])) {
 
 
 
-<!--La página empiza aquí -->
+<!--La página empieza aquí -->
 <html>
     <head>
         <title>Productos</title>
@@ -311,15 +318,61 @@ if (isset($_POST['borrar'])) {
             </form>
             <br>
         <?php endif; ?>
-        
-        <form method="POST">
-            <div>
-                <input type="submit" name="listar" value="Listar">
-            </div>
-        </form>
-
+            <h3>Listar Productos</h3>
+            <form method="POST">
+                <div>
+                    <label for="buscar">Buscar: </label>
+                    <input type="text" id="buscar" name="buscar">
+                </div>
+                <br>
+                <div>
+                    <input type="submit" name="listar" value="Listar">
+                </div>
+            </form>
         <?php
-        echo $listadoCadena;
+        $max = count($listadoVector);
+        $numPag = $max / 5;
+        if(isset($_POST["listar"]) || isset($_POST["paginacion"]) ){
+            echo '<table>';
+            echo $cabecera;
+            if(isset($_POST["listar"])){
+                if($max > 5){
+                    for($index = 0; $index < 5; $index++){
+                        echo $listadoVector[$index];
+                    }
+                }else{
+                    for($index = 0; $index < $max; $index++){
+                        echo $listadoVector[$index];
+                    }
+                }
+                
+            }else{
+                if($max <= ((int)$_POST["paginacion"]*5) + 5){ // El numero de paginacion multiplicado por 5 mas 5 (el numero total de registros en una pagina) tiene que ser mayor o igual al maximo de valores si es la ultima pagina
+                    
+                    for($index = (int)$_POST["paginacion"]*5; $index < $max; $index++){
+                        echo $listadoVector[$index];
+                    }
+                }else{ // En cualquier otro caso será el numero maximo de registros por pagina
+                    for($index = (int)$_POST["paginacion"]*5; $index < (int)$_POST["paginacion"]*5 + 5; $index++){
+                        echo $listadoVector[$index];
+                    }
+                }
+                
+            }
+            echo '</table>';
+            ?>
+            <br>
+            <form method="POST">
+                <?php
+                for($index = 0; $index < $numPag; $index++){
+                    echo '<input type="submit" name="paginacion" value="'.$index.'">';
+                }
+                ?>
+            </form>
+            <?php
+        }
+        
+        
         ?>
 
     </body>
