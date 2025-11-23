@@ -1,14 +1,9 @@
 <?php
-//DEPENDENCIAS
+// DEPENDENCIAS. En seguridad.php se asegura que hay una sesion activa.
 require_once 'seguridad.php';
 ?>
 
-
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Project/PHP/PHPProject.php to edit this template
--->
 <html>
     <head>
         <meta charset="UTF-8">

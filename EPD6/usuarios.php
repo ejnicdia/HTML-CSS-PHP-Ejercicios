@@ -1,25 +1,27 @@
 <?php
-//SOLO ESTÁ HASTA EL 6.1  !!!
-//DEPENDENCIAS
 
+// DEPENDENCIAS. En seguridad.php se asegura que hay una sesion activa.
 require_once 'seguridad.php';
 require_once 'config.php';
 require_once 'utilidad.php';
 
+// Iniciaciliazacion de variables
 $errores = [];
 $mensaje = "";
 
+// Se guarda el id del usuario actual.
 $id_usuario = $_SESSION['id_usuario'];
 
+// Se extrae la informacion de ese usuario.
 $con = conDB();
 $usuario = selectUsuarioWhereEmail($con, $_SESSION['email']);
 disDB($con);
 
+// Si ocurre un error, se redirige a login.
 if ($usuario === null) {
     header("Location: logout.php");
     exit;
 }
-
 
 $nombre_form = $usuario['nombre'];
 $apellidos_form = $usuario['apellidos'];
@@ -34,24 +36,25 @@ $mensaje = "El usuario con id:" . $id_usuario . "ha realizado una lectura de la 
 crearLog($con, $mensaje);
 disDB($con);
 
+// Si se ha pedido actualizar el usuario:
 if (isset($_POST['actualizar'])) {
-
+    
+    // Se sanean los inputs.
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_SANITIZE_STRING));
-
-    /*
-      if (empty($email)) {
-      $errores[''] = "El campo \"Email\" no ha sido completado.";
-      }// */
+    
+    // Se validan.
     if (empty($nombre)) {
         $errores['nombre'] = "Nombre vacío";
     }
     if (empty($apellidos)) {
         $errores['apellidos'] = "Apellidos vacío";
     }
-
+    
+    // Si no hay errores:
     if (empty($errores)) {
-
+        
+        // Se actualiza el usuario en la base de datos.
         $con = conDB();
         $exito = actualizarUsuario($con, $id_usuario, $nombre, $apellidos);
 

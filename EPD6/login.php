@@ -1,24 +1,24 @@
 <?php
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
 
 // Inicio de sesion
 session_start();
-//DEPENDENCIAS
+
+// DEPENDENCIAS.
 require_once 'config.php';
 require_once 'utilidad.php';
 
-//Inicializacion de variables
+// Inicializacion de variables
 $email = "";
 $errores =[];
 
+// Si se ha logeado:
 if (isset($_POST["login"])) {
-
+    
+    // Se sanean los inputs
     $email = limpiar_cadena(filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
     $password = limpiar_cadena(filter_input(INPUT_POST, 'password', FILTER_SANITIZE_STRING));
-
+    
+    // Se validan
     if (empty($email)) {
         $errores[]="Campo \"Email\" debe rellenarse.";
     }
@@ -26,26 +26,32 @@ if (isset($_POST["login"])) {
     if (empty($password)) {
         $errores[]= "Campo \"Password\" debe rellenarse.";
     }
-
+    
+    // Si no hay errores:
     if (empty($errores)) {
+        
+        // Se saca la informacion de la base de datos.
         $con = conDB();
-
         $usuario = selectUsuarioWhereEmail($con, $email);
-
         disDB($con);
-
+        
+        // Si no hay usuario, se indica el error.
         if ($usuario === null) {
             $errores[] = "Email incorrecto";
-        } elseif (password_verify($password, $usuario['password']) === false) {
+        } // Si la contraseña no es correcta, se indica el error.
+        elseif (password_verify($password, $usuario['password']) === false) {
             $errores[] = 'Contraseña incorrecta';
-        } else {
+        } // Si es correcto, se guarda en la sesion la informacion del usuario.
+        else {
             $_SESSION['nombre'] = $usuario['nombre'];
             $_SESSION['id_usuario'] = $usuario['id_usuario'];
             $_SESSION['email'] = $usuario['email'];
             $_SESSION['id_rol'] = $usuario['id_rol'];
             
-            //setcookie("ultimoUsuario", $nombre_usuario, time() + 60 * 24 * 60 * 60);
+            // Se introduce una cookie en el usuario.
+            setcookie("ultimoUsuario", $nombre_usuario, time() + 60 * 24 * 60 * 60);
             
+            // Redirigimos a index.php
             header("Location: index.php");
 
             exit;
@@ -53,6 +59,8 @@ if (isset($_POST["login"])) {
     }
 }
 ?>
+
+<!--Pagina principal-->
 <!DOCTYPE html>
 <html>
     <head>
@@ -68,6 +76,8 @@ if (isset($_POST["login"])) {
         </header>
         
         <?php 
+        
+        // Si hay errores o algun mensaje se imprime.
         if(!empty($errores)){
             foreach ($errores as $error){
             mensajeError($error);
