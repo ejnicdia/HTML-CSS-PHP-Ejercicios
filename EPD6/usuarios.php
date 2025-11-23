@@ -27,6 +27,11 @@ $email_form = $usuario['email'];
 
 $con = conDB();
 $usuariosListados = listarUsuarios($con);
+//Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
+$fechaYHora = date("Y-m-d H:i:s");
+$mensaje = "El usuario con id:" . $id_usuario . "ha realizado una lectura de la lista de usuarios al meterse en su perfil en fecha:" . $fechaYHora;
+//Añadimos el log
+crearLog($con, $mensaje);
 disDB($con);
 
 if (isset($_POST['actualizar'])) {
