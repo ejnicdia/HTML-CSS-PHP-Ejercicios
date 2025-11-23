@@ -550,14 +550,15 @@ if (isset($_POST['eliminarUsuario'])) {
 
                 <section>
                     <table>
-                        <th>
-                        <tr>ID de Usuario</tr>
-                        <tr>Nombre</tr>
-                        <tr>Apellidos</tr>
-                        <tr>Email</tr>
-                        <tr>Rol</tr>
-
-                        </th>
+                        <thead>
+                            <tr>
+                                <th>ID de Usuario</th>
+                                <th>Nombre</th>
+                                <th>Apellidos</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                            </tr>
+                        <thead>
                         <tbody>
                             <?php echo $usuariosListados ?>
                         </tbody>

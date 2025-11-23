@@ -55,12 +55,13 @@ if (isset($_POST['aceptar_fin'])) {
 }
 if ($confirmacion) {
     $borrado = false;
-
+    $con = conDB();
     foreach ($_SESSION['carrito'] as $operacion) {
         $problemas = 0;
         $resul = false;
         $tipo = $operacion['tipo'];
         $datos = $operacion['datos'];
+        
         if ($tipo === 'alta') {
             $resul = crearProducto($con, $datos['descripcion'], $datos['numPasil'], $datos['numEstant'], $datos['cantidad']);
         }
@@ -74,10 +75,11 @@ if ($confirmacion) {
             $problemas++;
             $errores[] = "Problemas en opercaión de $tipo";
         }else{
-            $mensaje[]= "Se han realizado las operaciones correctamente";
+            $mensaje = "Se han realizado las operaciones correctamente";
         }
          $_SESSION['carrito'] = [];
     }
+    disDB($con);
 }
 ?>
 <!--La página empieza aquí -->
@@ -90,6 +92,9 @@ if ($confirmacion) {
     </head>
     <body>
         <header>
+            
+            <a href="index.php" class="botonInicio">Inicio</a>
+            <h1>Carrito</h1>
             <?php
             if (!empty($mensaje)) {
                 echo '<p class="correcto">' . $mensaje . '</p>';
@@ -100,8 +105,6 @@ if ($confirmacion) {
                 }
             }
             ?>
-            <a href="index.php" class="botonInicio">Inicio</a>
-            <h1>Carrito</h1>
         </header>
         <?php if ($borrado === true): ?>
             <h2>¿Está seguro que quiere realizar las operaciones de borrado?</h2>

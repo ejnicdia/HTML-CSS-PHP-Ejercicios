@@ -116,7 +116,16 @@ if (isset($_POST['listar'])) {
     $con = conDB();
     $listado = listarProducto($con);
     disDB($con);
-    $listadoCadena = "";
+    $listadoCadena = '<table>'
+                . "<thead>"
+                    . "<tr>"
+                        . "<th>Id Producto</th>"
+                        . "<th>Descripcion</th>"
+                        . "<th>Numero pasilla</th>"
+                        . "<th>Numero estanteria</th>"
+                        . "<th>Cantidad</td>"
+                    . "</tr>"
+                . "</thead>";
     foreach ($listado as $array) {
         $listadoCadena .= "<tr>";
         foreach ($array as $value) {
@@ -283,11 +292,6 @@ if (isset($_POST['borrar'])) {
             </div>
         </form>
 
-        <form method="POST">
-            <div>
-                <input type="submit" name="listar" value="Listar">
-            </div>
-        </form>
         <?php if ($_SESSION['id_rol'] == 3): ?>
             <h3>Borrar Producto</h3>
             <form method="POST">
@@ -307,17 +311,15 @@ if (isset($_POST['borrar'])) {
             </form>
             <br>
         <?php endif; ?>
-
+        
+        <form method="POST">
+            <div>
+                <input type="submit" name="listar" value="Listar">
+            </div>
+        </form>
 
         <?php
-        echo '<table>'
-        . "<tr>"
-        . "<td>Id Producto</td>"
-        . "<td>Descripcion</td>"
-        . "<td>Numero pasilla</td>"
-        . "<td>Numero estanteria</td>"
-        . "<td>Cantidad</td>"
-        . "</tr>" . $listadoCadena . '</table>';
+        echo $listadoCadena;
         ?>
 
     </body>
