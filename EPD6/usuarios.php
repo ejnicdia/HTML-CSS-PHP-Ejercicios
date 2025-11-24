@@ -5,7 +5,7 @@ require_once 'seguridad.php';
 require_once 'config.php';
 require_once 'utilidad.php';
 
-// Iniciaciliazacion de variables
+// Inicialización de variables
 $errores = [];
 $mensaje = "";
 
@@ -23,10 +23,12 @@ if ($usuario === null) {
     exit;
 }
 
+//Inicialización de variables del usuario que esta logeado
 $nombre_form = $usuario['nombre'];
 $apellidos_form = $usuario['apellidos'];
 $email_form = $usuario['email'];
 
+//Inicialización del string que guardará la tabla del listado de usuarios, con su respectivo registro en el log
 $con = conDB();
 $usuariosListados = listarUsuarios($con);
 //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
@@ -67,28 +69,29 @@ if (isset($_POST['actualizar'])) {
             disDB($con);
             $mensaje = "Perfil actualizado";
             $_SESSION['nombre'] = $nombre;
-
-            $nombre_form = $nombre;
-            $apellidos_form = $apellidos;
         } else {
             disDB($con);
             $errores[] = "Error actualizando el perfil";
         }
     }
     if (!empty($errores)) {
+        //Actualizacion de las variables que guardan la informacion del usuario logeado
         $nombre_form = $nombre;
         $apellidos_form = $apellidos;
     }
 }
 
+//Si se ha pedido crear un operario
 if (isset($_POST['crearOperario'])) {
-
+    
+    //Saneamiento de variables
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'newNombreOperario', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'newApellidosOperario', FILTER_SANITIZE_STRING));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'newEmailOperario', FILTER_SANITIZE_EMAIL));
     $pass = limpiar_cadena(filter_input(INPUT_POST, 'newPassOperario', FILTER_SANITIZE_STRING));
     $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'newPass_verificacionOperario', FILTER_SANITIZE_STRING));
-
+    
+    //Comrpobacion de que las variables esten rellenas y cumplan las condiciones necesarias
     if (empty($nombre)) {
         $errores['newNombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
     }
@@ -110,7 +113,8 @@ if (isset($_POST['crearOperario'])) {
     if ($pass !== $pass_verificacion) {
         $errores['newPass_verificacionOperario'] = "Las contrase&ntilde;as no coinciden.";
     }
-
+    
+    //Cuando se ha comprobado, se ejecuta la creacion del operario y se registra en el log
     if (empty($errores)) {
         $password_hash = password_hash($pass, PASSWORD_DEFAULT);
         $con = conDB();
@@ -131,12 +135,15 @@ if (isset($_POST['crearOperario'])) {
     }
 }
 
+//Si se pide actualizar a un operario
 if (isset($_POST['actualizarOperario'])) {
-
+    
+    //Saneamiento de variables
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombreOperario', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidosOperario', FILTER_SANITIZE_STRING));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'emailOperario', FILTER_SANITIZE_STRING));
 
+    //Se comrpueba que los campos esten rellenos
     if (empty($nombre)) {
         $errores['nombreOperario'] = "El campo \"Nombre\" no ha sido completado.";
     }
@@ -149,6 +156,7 @@ if (isset($_POST['actualizarOperario'])) {
         $errores['emailOperario'] = "El campo \"Email\" no ha sido completado.";
     }
 
+    //Si no hay errores, actualizamos al operario y lo registramos en el log
     if (empty($errores)) {
 
         $con = conDB();
@@ -168,14 +176,17 @@ if (isset($_POST['actualizarOperario'])) {
     }
 }
 
+//Si se pide crear a un usuario
 if (isset($_POST['crearUsuario'])) {
-
+    
+    //Saneamiento de variables 
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'newNombreUsuario', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'newApellidosUsuario', FILTER_SANITIZE_STRING));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'newEmailUsuario', FILTER_SANITIZE_EMAIL));
     $pass = limpiar_cadena(filter_input(INPUT_POST, 'newPassUsuario', FILTER_SANITIZE_STRING));
     $pass_verificacion = limpiar_cadena(filter_input(INPUT_POST, 'newPass_verificacionUsuario', FILTER_SANITIZE_STRING));
-
+    
+    //Comrpobacion de que los campos no esten vacios y cumplan todas las condiciones
     if (empty($nombre)) {
         $errores['newNombreUsuario'] = "El campo \"Nombre\" no ha sido completado.";
     }
@@ -198,6 +209,7 @@ if (isset($_POST['crearUsuario'])) {
         $errores['newPass_verificacionUsuario'] = "Las contrase&ntilde;as no coinciden.";
     }
 
+    //Si no hay errores, hasheamos la contraseña, creamos al usuario y guardamos la operacion en el log
     if (empty($errores)) {
         $password_hash = password_hash($pass, PASSWORD_DEFAULT);
         $con = conDB();
@@ -217,12 +229,15 @@ if (isset($_POST['crearUsuario'])) {
     }
 }
 
+//Si se pide actualizar a un usuario
 if (isset($_POST['actualizarUsuario'])) {
-
+    
+    //Saneamiento de variables
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombreUsuario', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidosUsuario', FILTER_SANITIZE_STRING));
     $email = limpiar_cadena(filter_input(INPUT_POST, 'emailUsuario', FILTER_SANITIZE_STRING));
-
+    
+    //Comprobamos que las variables esten rellenas
     if (empty($nombre)) {
         $errores['nombreUsuario'] = "El campo \"Nombre\" no ha sido completado.";
     }
@@ -235,6 +250,7 @@ if (isset($_POST['actualizarUsuario'])) {
         $errores['emailUsuario'] = "El campo \"Email\" no ha sido completado.";
     }
 
+    //Si no hay errores, actualizamos al usuario y guardamos la operacion en el log
     if (empty($errores)) {
 
         $con = conDB();
@@ -254,14 +270,18 @@ if (isset($_POST['actualizarUsuario'])) {
     }
 }
 
+//Si se pide eliminar a un usuario
 if (isset($_POST['eliminarUsuario'])) {
-
+    
+    //Saneamiento de variables
     $email = limpiar_cadena(filter_input(INPUT_POST, 'emailUsuario', FILTER_SANITIZE_STRING));
-
+    
+    //Comprobamos si el email está vacio
     if (empty($email)) {
         $errores['emailUsuario'] = "El campo \"Email\" no ha sido completado.";
     }
 
+    //Si no hay errores eliminamos al usuario y registramos la operaicon en el log
     if (empty($errores)) {
 
         $con = conDB();
@@ -281,22 +301,27 @@ if (isset($_POST['eliminarUsuario'])) {
     }
 }
 ?>
+
+<!-- Representación de todos los form de cada operacion respectiva -->
 <html>
     <head>
+        
         <title>Perfil</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
-        <!--<button type="button" onclick="header('Location: index.php')">Inicio</button>-->
         <header>
+            <!-- Cabecera -->
             <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Perfil</h1>
         </header>
-
+        
+        <!-- Seccion con todos los form -->
         <main style="display: grid; grid-template-columns: 1fr 1fr 1fr;">
             <section>
+                <!-- Seccion para editar tus propios datos -->
                 <h2>Tus datos</h2>
                 <form action="usuarios.php" method="POST">
                     <div>
@@ -333,6 +358,7 @@ if (isset($_POST['eliminarUsuario'])) {
 
                 </form>
             </section>
+            <!-- Form disponible para administradores: Crear Operario -->
             <?php if ($_SESSION['id_rol'] === 3) { ?>
                 <section>
                     <h2>Crear operario</h2>
@@ -394,7 +420,8 @@ if (isset($_POST['eliminarUsuario'])) {
                     </form>
                 </section>
             <?php } ?>
-
+            
+            <!-- Form disponible para administrador: Editar Operario -->
             <?php if ($_SESSION['id_rol'] === 3) { ?>
                 <section>
                     <h2>Editar operario</h2>
@@ -437,8 +464,10 @@ if (isset($_POST['eliminarUsuario'])) {
                 </section>
 
             <?php } ?>
+            <!-- Forms disponibles para administradores y operarios: Crear, Editar,Eliminar y Listar Usuarios -->
             <?php if ($_SESSION['id_rol'] === 3 || $_SESSION['id_rol'] === 2) { ?>
                 <section>
+                    
                     <h2>Crear usuario</h2>
                     <form action="usuarios.php" method="POST">
                         <div>
@@ -555,7 +584,8 @@ if (isset($_POST['eliminarUsuario'])) {
 
                     </form>
                 </section>
-
+            
+                <!-- Listado de usuarios en una tabla a la que le concatenaremos con una variable PHP las filas de usuarios -->
                 <section>
                     <table>
                         <thead>
