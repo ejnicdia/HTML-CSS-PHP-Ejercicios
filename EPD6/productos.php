@@ -135,14 +135,14 @@ if (isset($_POST["listar"]) || isset($_POST["paginacion"])) {
     $con = conDB();
     $buscar = limpiar_cadena(filter_input(INPUT_POST, 'buscar', FILTER_SANITIZE_STRING));
     $listado = listarProducto($con, $buscar);
-    disDB($con);
+    
     
     //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
     $fechaYHora = date("Y-m-d H:i:s");
     $mensaje = "El usuario con id:".$id_usuario."ha realizado una lectura de la lista de productos en fecha:" . $fechaYHora;
     //Añadimos el log
     crearLog($con, $mensaje);
-    
+    disDB($con);
     // Se crea una cabecera la cual será comun en todas las paginas
     $cabecera = "<thead>"
             . "<tr>"
