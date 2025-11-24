@@ -81,6 +81,7 @@ if (isset($_POST['actualizar'])) {
         $nombre_form = $nombre;
         $apellidos_form = $apellidos;
     }
+    header("Refresh:0");
 }
 
 //Si se ha pedido crear un operario
@@ -135,6 +136,7 @@ if (isset($_POST['crearOperario'])) {
             disDB($con);
         }
     }
+    header("Refresh:0");
 }
 
 //Si se pide actualizar a un operario
@@ -176,6 +178,7 @@ if (isset($_POST['actualizarOperario'])) {
         }
         disDB($con);
     }
+    header("Refresh:0");
 }
 
 //Si se pide crear a un usuario
@@ -229,6 +232,7 @@ if (isset($_POST['crearUsuario'])) {
         }
         disDB($con);
     }
+    header("Refresh:0");
 }
 
 //Si se pide actualizar a un usuario
@@ -270,6 +274,7 @@ if (isset($_POST['actualizarUsuario'])) {
         }
         disDB($con);
     }
+    header("Refresh:0");
 }
 
 //Si se pide eliminar a un usuario
@@ -301,6 +306,7 @@ if (isset($_POST['eliminarUsuario'])) {
         }
         disDB($con);
     }
+    header("Refresh:0");
 }
 ?>
 

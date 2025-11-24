@@ -338,7 +338,7 @@ function modificarProducto($con, $id, $descripcion, $numPasil, $numEstant, $cant
     $stmt = mysqli_prepare($con, $sql);
 
     if ($stmt === false) {
-        return "Error en la preparación de la consulta";
+        return false;
     }
 
     //vinculacion de datos, rol operario por defecto
