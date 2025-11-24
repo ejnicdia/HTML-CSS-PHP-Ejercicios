@@ -44,6 +44,7 @@ if (isset($_POST["login"])) {
         } // Si es correcto, se guarda en la sesion la informacion del usuario.
         else {
             $_SESSION['nombre'] = $usuario['nombre'];
+            $_SESSION['apellidos'] = $usuario['apellidos'];
             $_SESSION['id_usuario'] = $usuario['id_usuario'];
             $_SESSION['email'] = $usuario['email'];
             $_SESSION['id_rol'] = $usuario['id_rol'];

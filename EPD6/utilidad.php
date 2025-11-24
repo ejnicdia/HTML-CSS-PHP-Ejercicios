@@ -15,6 +15,26 @@ function mensajeError($mensaje) {
     echo '<p class="error">' . $mensaje . '</p>';
 }
 
+// Funcion para actualizar (independiente del rol) en la base de datos
+function actualizar($con, $email, $nombre, $apellidos) {
+    
+    $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE email = ?";
+    $stmt = mysqli_prepare($con, $sql);
+    if ($stmt === false) {
+        return false;
+    }
+
+    mysqli_stmt_bind_param($stmt, "sss", $nombre, $apellidos, $email);
+
+    if (mysqli_execute($stmt)) {
+        mysqli_stmt_close($stmt);
+        return true;
+    } else {
+        mysqli_stmt_close($stmt);
+        return false;
+    }
+}
+
 //Funcion para crear usuarios
 function crearUsuario($con, $email, $password_hash, $nombre, $apellidos) {
 

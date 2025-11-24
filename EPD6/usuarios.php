@@ -60,7 +60,7 @@ if (isset($_POST['actualizar'])) {
         
         // Se actualiza el usuario en la base de datos.
         $con = conDB();
-        $exito = actualizarUsuario($con, $email, $nombre, $apellidos);
+        $exito = actualizar($con, $email, $nombre, $apellidos);
 
         if ($exito) {
             //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
@@ -325,6 +325,9 @@ if (isset($_POST['eliminarUsuario'])) {
             foreach($errores as $error){
                 echo mensajeError($error);
             }
+        }
+        if($mensaje != ""){
+            echo '<p class="correcto">'.$mensaje.'</p>';
         }
         ?>
         
