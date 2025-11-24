@@ -49,7 +49,8 @@ if (isset($_POST["login"])) {
             $_SESSION['id_rol'] = $usuario['id_rol'];
             
             // Se introduce una cookie en el usuario.
-            setcookie("ultimoUsuario", $nombre_usuario, time() + 60 * 24 * 60 * 60);
+            setcookie("user_nombre", $_SESSION['nombre'], time() + 60 * 24 * 60 * 60);
+            setcookie("user_email", $_SESSION['email'], time() + 60 * 24 * 60 * 60);
             
             // Redirigimos a index.php
             header("Location: index.php");
@@ -89,7 +90,16 @@ if (isset($_POST["login"])) {
         ?>
         <form action="#" method="POST"> 
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" >
+            <input type="email" id="email" name="email" value="<?php 
+                if(isset($errores[0])){
+                    echo htmlspecialchars($email);
+                }else if(isset($_COOKIE["user_email"])){
+                    echo $_COOKIE["user_email"];
+                }else{
+                    echo "";
+                }
+                
+                ?>" >
             <br>
             <br>
             <label for="password">Contrase&ntilde;a:</label>
