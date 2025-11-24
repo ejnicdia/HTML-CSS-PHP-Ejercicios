@@ -79,7 +79,6 @@ function selectUsuarioWhereEmail($con, $email) {
     }
 }
 
-function actualizarUsuario($con, $id_usuario, $nombre, $apellidos) {
 // Funcion para actualizar un usuario en la base de datos, dados sus nuevos
 // datos.
 function actualizarUsuario($con, $email, $nombre, $apellidos) {
