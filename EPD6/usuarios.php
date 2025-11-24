@@ -41,6 +41,8 @@ disDB($con);
 // Si se ha pedido actualizar el usuario:
 if (isset($_POST['actualizar'])) {
     
+    $email = $_POST["email"];
+     
     // Se sanean los inputs.
     $nombre = limpiar_cadena(filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING));
     $apellidos = limpiar_cadena(filter_input(INPUT_POST, 'apellidos', FILTER_SANITIZE_STRING));
@@ -58,7 +60,7 @@ if (isset($_POST['actualizar'])) {
         
         // Se actualiza el usuario en la base de datos.
         $con = conDB();
-        $exito = actualizarUsuario($con, $id_usuario, $nombre, $apellidos);
+        $exito = actualizarUsuario($con, $email, $nombre, $apellidos);
 
         if ($exito) {
             //Creamos el mensaje del log -- mensajes con estructura IdUsuario(Quien realiza la accion) ha realizado X a Y en fecha Z
@@ -254,7 +256,7 @@ if (isset($_POST['actualizarUsuario'])) {
     if (empty($errores)) {
 
         $con = conDB();
-        $exito = actualizarUsuario($con, $id_usuario, $nombre, $apellidos);
+        $exito = actualizarUsuario($con, $email, $nombre, $apellidos);
 
         if ($exito) {
             $mensaje = "Usuario actualizado";
@@ -317,6 +319,14 @@ if (isset($_POST['eliminarUsuario'])) {
             <a href="index.php" class="botonInicio">Inicio</a>
             <h1>Perfil</h1>
         </header>
+        
+        <?php
+        if(isset($errores[0])){
+            foreach($errores as $error){
+                echo mensajeError($error);
+            }
+        }
+        ?>
         
         <!-- Seccion con todos los form -->
         <main style="display: grid; grid-template-columns: 1fr 1fr 1fr;">

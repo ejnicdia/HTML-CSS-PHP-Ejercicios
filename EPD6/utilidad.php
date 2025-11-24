@@ -10,6 +10,7 @@ function limpiar_cadena($cadena) {
     return trim($cadena);
 }
 
+// Pone un mensaje como erroneo.
 function mensajeError($mensaje) {
     echo '<p class="error">' . $mensaje . '</p>';
 }
@@ -45,10 +46,12 @@ function crearUsuario($con, $email, $password_hash, $nombre, $apellidos) {
     }
 }
 
+// Funcion para recoger la informacion de un usuario dado su email.
 function selectUsuarioWhereEmail($con, $email) {
 
     //anti Injeccion SQL, preparacion sentencia
 
+    //Anti Injeccion SQL, preparacion sentencia
     $sql = "SELECT id_usuario, email, password, nombre, apellidos, id_rol
            From usuario
            WHERE email=?";
@@ -77,6 +80,9 @@ function selectUsuarioWhereEmail($con, $email) {
 }
 
 function actualizarUsuario($con, $id_usuario, $nombre, $apellidos) {
+// Funcion para actualizar un usuario en la base de datos, dados sus nuevos
+// datos.
+function actualizarUsuario($con, $email, $nombre, $apellidos) {
 
     //Se comprueba que los parametros pertenencen a una cuenta con rol de operario
     $sql = "SELECT id_rol FROM usuario WHERE email=?";
@@ -94,12 +100,15 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos) {
         $id_rol = $id_rol["id_rol"];
         mysqli_stmt_close($stmt);
 
+        
+        // Si el rol de
         if ($id_rol == 1) {
             $sql = "UPDATE usuario SET nombre = ?, apellidos = ? WHERE email = ?";
             $stmt = mysqli_prepare($con, $sql);
             if ($stmt === false) {
                 echo 'Falla';
                 return "Error al eliminar la cuenta";
+                return false;
             }
 
             mysqli_stmt_bind_param($stmt, "sss", $nombre, $apellidos, $email);
@@ -113,6 +122,7 @@ function actualizarUsuario($con, $id_usuario, $nombre, $apellidos) {
             }
         } else {
             return "Este usuario no es operario";
+            return false;
         }
     } else {
         mysqli_stmt_close($stmt);
