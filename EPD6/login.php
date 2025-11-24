@@ -49,8 +49,8 @@ if (isset($_POST["login"])) {
             $_SESSION['id_rol'] = $usuario['id_rol'];
             
             // Se introduce una cookie en el usuario.
-            setcookie("user_nombre", $_SESSION['nombre'], time() + 60 * 24 * 60 * 60);
-            setcookie("user_email", $_SESSION['email'], time() + 60 * 24 * 60 * 60);
+            setcookie("user_nombre", $_SESSION['nombre'], time() + 24 * 60 * 60);
+            setcookie("user_email", $_SESSION['email'], time() + 24 * 60 * 60);
             
             // Redirigimos a index.php
             header("Location: index.php");
