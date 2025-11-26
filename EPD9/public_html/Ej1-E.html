@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <form>
+            <!--Nombre del socio: Campo de texto que no puede estar vacío-->
+            <label for="nombre">Nombre del socio:</label>
+            <input type="text" id="nombre" name="nombre">
+            
+            <br>
+            
+            <!--Email: Debe tener formato válido usando la expresión regular /^[^\s@]+@[^\s@]+.[^\s@]+$/.-->
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            
+            <br>
+            
+            <!--Número de teléfono: Debe tener exactamente 9 dígitos usando la expresión regular /^\d{9}$/.-->
+            <label for="numTel">Número de teléfono:</label>
+            <input type="number" max="999999999" id="numTel" name="numTel">
+            
+            <br>
+            
+            <!--Actividad deportiva: Lista desplegable (Spinning, Yoga, Pilates, Zumba, CrossFit).-->
+            <label for="actDep">Actividad deportiva:</label>
+            <input type="text" id="actDep" name="actDep">
+            
+            <br>
+            
+            <!--Horario preferido: Botones de radio (Mañana 9:00-12:00, Tarde 16:00-19:00, Noche 20:00-22:00)-->
+            <span>Horario preferido:</span>
+            <br>
+            <label for="man">Mañana 9:00-12:00</label>
+            <input type="radio" name="hor" id="man" value="yes">
+            
+            <label for="tar">Tarde 16:00-19:00</label>
+            <input type="radio" name="hor" id="tar" value="yes">
+            
+            <label for="noc">Noche 20:00-22:00</label>
+            <input type="radio" name="hor" id="noc" value="yes">
+            
+            
+        </form>
+    </body>
+</html>

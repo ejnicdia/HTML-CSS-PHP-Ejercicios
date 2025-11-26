@@ -1,0 +1,99 @@
+<!--
+Formulario de login con validación en el cliente usando JavaScript.
+- Se impide  que se envíen los datos al servidor si usuario o contraseña están vacíos.
+- Se reutiliza la misma función de comprobación para varios campos.
+- El objetivo es entender cómo la propagación de eventos evitan el envío del formulario.
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Exp2. EPD 09</title>
+    <script src="login.js"></script>
+</head>
+
+<body onload="inicializar()">
+    <h1>Login</h1>
+
+    <!--
+    El formulario tiene dos campos obligatorios:
+    - usuario (type="text")
+    - contraseña (type="password")
+
+    La validación NUNCA se delega en "required" de HTML.
+    SIEMPRE debe hacerse en servidor.
+    Con JavaScript podemos añadir una capa más de validación.
+    -->
+    <form id="form-login" onsubmit="return validarFormulario(event)">
+        <label>
+            Usuario:
+        </label>
+        <input type="text" id="usuario" name="usuario" onchange="validarCampo(this)">
+
+        <br><br>
+        <label>
+            Contrase&ntilde;a:
+        </label>
+        <input type="password" id="password" name="password" onchange="validarCampo(this)">
+        <br><br>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p id="mensaje-error" style="color: red;"></p>
+
+    <!--
+    REFLEXIONES
+
+    1) ¿Puede reutilizar la misma función para comprobar ambos campos o necesita una función por campo?
+
+       Se puede reutilizar perfectamente la misma función de comprobación.
+       Idea: la función recibe el input como parámetro y no está ligada a un "id" concreto.
+
+    2) ¿Qué es fundamental para poder reutilizar las funciones de comprobación?
+
+       - Usar PARÁMETROS en las funciones (por ejemplo, pasar el propio campo input o su valor).
+       - Evitar que la función dependa de un "id" específico.
+         (Por ejemplo: No hacer document.getElementById("usuario") dentro de la función de validación. No es reutilizable).
+       - SIEMPRE haz funciones con una sola responsabilidad: por ejemplo, solo comprobar si un campo está vacío
+         y devolver true/false. EVITA mezclar otras tareas.
+
+    3) ¿Cómo se comporta la propagación de eventos en este caso?
+
+       - Al hacer clic en el botón "submit", se genera un evento que se propaga
+         desde el botón hacia elementos contenedores (form, body, document y window).
+       - Además, el formulario lanza el evento "submit".
+       - Usando JS, escuchamos el evento "submit" en el objeto "form". 
+       - Cuando interceptamos el evento podemos decidir si dejamos que se envíe o no el formulario usando "event.preventDefault()"".
+
+    4) ¿Cómo conseguimos que el formulario no se envíe si no se cumplen las restricciones?
+
+       - Capturamos el evento "submit" del formulario.
+       - Validamos los campos con nuestras funciones (por ejemplo, usando la función campoVacio).
+       - Si algún campo obligatorio falla: Mostramos un mensaje de error al usuario y Llamamos a "event.preventDefault()"" para cancelar el envío y que los datos
+              no lleguen al servidor.
+
+    5) ¿Por qué se debe procesar ese tipo de restricciones en el cliente? ¿Qué ventajas tiene?
+
+       Ventajas de validar en el cliente (usando JavaScript):
+       - Respuesta inmediata para el usuario (no hay que esperar respuesta del servidor).
+       - Mejor experiencia inmediata al usuario (se pueden remarcar campos, mostrar mensajes, etc. en tiempo real).
+       - Menor carga para el servidor y menos tráfico de red innecesario.
+
+    6) ¿Es suficiente con implementar estas restricciones en JavaScript o también en el servidor?
+
+       NO es suficiente con JavaScript. 
+       SIEMPRE hay que validar también en el servidor.
+       
+       Motivos:
+       - El JavaScript se puede desactivar o manipular.
+       - Un usuario puede enviar peticiones directamente.
+       - Por seguridad y consistencia de datos, el servidor debe comprobar:
+         * Que los campos requeridos están presentes.
+         * Que los formatos son válidos.
+         * Que las credenciales son correctas.
+    -->
+</body>
+
+</html>
