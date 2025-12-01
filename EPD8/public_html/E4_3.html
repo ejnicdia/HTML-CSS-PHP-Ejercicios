@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página 3: Herramientas</title>
+    <style>
+        .box { border: 1px solid #ccc; padding: 20px; margin: 20px 0; border-radius: 5px;}
+        #mensaje-dispositivo { font-weight: bold; color: green; }
+    </style>
+    <script>
+    // Test if Touch Device 
+    function isTouchDevice() {
+        return true == ("ontouchstart" in window || window.DocumentTouch && document instanceof DocumentTouch);
+    }
+
+    //Copy to Clipboard 
+    function copyToClipboard(text) {
+        if (window.clipboardData && window.clipboardData.setData) {
+            return clipboardData.setData("Text", text); 
+        } else if (document.queryCommandSupported && document.queryCommandSupported("copy")) {
+            var textarea = document.createElement("textarea");
+            textarea.textContent = text;
+            textarea.style.position = "fixed"; 
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                return document.execCommand("copy");
+            } catch (ex) {
+                console.warn("Copy to clipboard failed.", ex);
+                return false;
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    }
+
+    // Redirect to another URL
+    function salir() {
+        window.location = "http://www.google.com";
+    }
+
+    if (isTouchDevice()) {
+        document.getElementById("mensaje-dispositivo").innerHTML = "Un dispositivo Táctil (Móvil/Tablet)";
+    } else {
+        document.getElementById("mensaje-dispositivo").innerHTML = "Un ordenador de escritorio (Ratón)";
+    }
+
+    function copiarTexto() {
+        var texto = document.getElementById("texto-copiar").value;
+        copyToClipboard(texto);
+        alert("¡Texto copiado al portapapeles!");
+    }
+    </script>
+</head>
+<body>
+
+    <h1>Herramientas de Texto</h1>
+
+    <div class="box">
+        <p>Estás utilizando: <span id="mensaje-dispositivo">Detectando...</span></p>
+    </div>
+
+    <div class="box">
+        <textarea id="texto-copiar" rows="4" cols="50">Este es el texto que se copiará automáticamente.</textarea>
+        <br>
+        <button onclick="copiarTexto()">Copiar Texto</button>
+    </div>
+
+    <button onclick="salir()">Salir a Google</button>
+</body>
+</html>

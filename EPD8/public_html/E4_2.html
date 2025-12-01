@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página 2: Sorteo</title>
+    <script>
+    var numeros = [10, 5, 80, 45, 99, 23, 7];
+
+    // Shuffle Array
+    function shuffle(o) {
+        for(var j, x, i = o.length; i; j = parseInt(Math.random() * i), x = o[--i], o[i] = o[j], o[j] = x);
+        return o;
+    }
+
+    // Get Max Value from Array 
+    Array.prototype.max = function() {
+        return Math.max.apply(null, this);
+    };
+
+    function mostrarLista() {
+        var lista = document.getElementById("lista-numeros");
+        lista.innerHTML = ""; // Limpiar lista
+
+        for (var i = 0; i < numeros.length; i++) {
+            var item = document.createElement("li");
+            item.appendChild(document.createTextNode("Boleto: " + numeros[i]));
+            lista.appendChild(item);
+        }
+    }
+
+    function realizarSorteo() {
+        // 1. Mezclamos el array
+        shuffle(numeros);
+        
+        // 2. Mostramos la lista mezclada
+        mostrarLista();
+        
+        // 3. Buscamos el mayor (ganador)
+        var maximo = numeros.max();
+        document.getElementById("ganador").innerHTML = maximo;
+    }
+
+    // Cargar al inicio
+    mostrarLista();
+</script>
+</head>
+<body>
+
+    <h1>Sorteo de Números</h1>
+    <p>El número ganador (más alto) es: <strong id="ganador">?</strong></p>
+    
+    <button onclick="realizarSorteo()">Mezclar y Sortear</button>
+    
+    <h3>Lista de Boletos:</h3>
+    <ul id="lista-numeros"></ul>
+</body>
+</html>
