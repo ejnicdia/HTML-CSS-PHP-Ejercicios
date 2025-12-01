@@ -1,0 +1,40 @@
+
+<html>
+    <head>
+        <title>Ejercicio 3</title>
+        <meta charset="UTF-8">
+        <script type="text/javascript">
+            
+            function procesarCadena(cadena){
+                let resultado = "";
+                
+                for(let i =0; i < cadena.length;i++){
+                    let letra = cadena.charAt(i);
+                    
+                    if(i%2 ===0){
+                        resultado += letra.toUpperCase();
+                    }else if(i%3 === 0){
+                        resultado += letra.toLowerCase();
+                    }else if(i%5 ===0){
+                        resultado += " ";
+                    }else{
+                        resultado += letra;
+                    }
+                }
+                return resultado;
+            }
+            
+            
+        </script>
+    </head>
+    <body>
+        <script type="text/javascript">
+
+            const cadena = prompt("Introduzca el codigo de la actividad");
+
+            const resultado = procesarCadena(cadena);
+            alert("Salida: " + resultado);
+
+        </script>
+    </body>
+</html>
