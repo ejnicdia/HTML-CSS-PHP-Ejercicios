@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario con Plugin jQuery</title>
+  <!-- Incluir jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <style>
+    input {
+        display: block;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .error {
+        border-color: red;
+    }
+  </style>
+</head>
+<body>
+
+    <form id="miFormulario">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre">
+
+        <label for="apellido1">Primer Apellido:</label>
+        <input type="text" id="apellido1" name="apellido1">
+
+        <label for="apellido2">Segundo Apellido:</label>
+        <input type="text" id="apellido2" name="apellido2">
+
+        <input type="submit" id="enviar"/>
+    </form>
+
+  <script>
+    // Crear el plugin jQuery
+    (function($) {
+      $.fn.colorOnFocus = function(options) { // $.funcion.nombre
+        this.each(function() { // this.each porque se llamará con una lista, se itera para todos
+                    const $input = $(this);
+
+                    // Evento focus: fondo azul
+                    $input.on('focus', function() {
+                        $input.css('background-color', 'blue');
+                    });
+
+                    // Evento blur: validación y cambio de color
+                    $input.on('blur', function() {
+                        if ($input.val().trim() === '') {
+                            $input.css('background-color', 'red');
+                            $input.addClass('error');
+                        } else {
+                            $input.css('background-color', 'white');
+                            $input.removeClass('error');
+                        }
+                    });
+                });
+                return this; // Para permitir el encadenamiento
+            };
+        })(jQuery);
+
+        // Uso del plugin en los campos de entrada
+        $(document).ready(function() {
+            $('input').colorOnFocus(); // Aplica el plugin a todos los inputs
+
+            // Validación antes del envío del formulario
+            $('#miFormulario').on('submit', function(event) {
+                let isValid = true;
+
+                // Validar que todos los campos tengan contenido
+                $('input').each(function() {
+                    if ($(this).attr("type") !== 'submit' ){ // Importante
+                        if ($(this).val().trim() === '') {
+                            $(this).css('background-color', 'red');
+                            $(this).addClass('error');
+                            isValid = false;
+                        }
+                    }
+                });
+
+                // Bloquear el envío si hay campos vacíos
+                if (!isValid) {
+                    event.preventDefault();
+                    alert('Por favor, completa todos los campos antes de enviar el formulario.');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

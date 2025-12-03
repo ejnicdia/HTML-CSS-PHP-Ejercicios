@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Página con AnimateScroll</title>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/ramswaroop/animatescroll.js@1.0.0/animatescroll.min.js"></script>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .section {
+                height: 500px;
+                width: 100%;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .section img {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            .button-container {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .button {
+                margin: 5px;
+                padding: 10px;
+                background-color: #007BFF;
+                color: white;
+                cursor: pointer;
+                border: none;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="section" id="section1">
+            <img src="https://placehold.co/1000x500" alt="Imagen 1" width="1000" height="500">
+        </div>
+
+        <div class="section" id="section2">
+            <img src="https://placehold.co/1000x500" alt="Imagen 2" width="1000" height="500">
+        </div>
+
+        <div class="section" id="section3">
+            <img src="https://placehold.co/1000x500" alt="Imagen 3" width="1000" height="500">
+        </div>
+
+        <div class="section" id="section4">
+            <img src="https://placehold.co/1000x500" alt="Imagen 4" width="1000" height="500">
+        </div>
+
+        <div class="section" id="section5">
+            <img src="https://placehold.co/1000x500" alt="Imagen 5" width="1000" height="500">
+        </div>
+
+        <div class="button-container">
+            <button class="button" onclick="scrollToSection('section1', 'easeOutQuad')">Imagen 1</button>
+            <button class="button" onclick="scrollToSection('section2', 'easeInCirc')">Imagen 2</button>
+            <button class="button" onclick="scrollToSection('section3', 'easeInOutExpo')">Imagen 3</button>
+            <button class="button" onclick="scrollToSection('section4', 'easeInOutBack')">Imagen 4</button>
+            <button class="button" onclick="scrollToSection('section5', 'easeInSine')">Imagen 5</button>
+        </div>
+
+        <script>
+            function scrollToSection(sectionId, animationType) {
+                $('#' + sectionId).animatescroll({easing: animationType});
+            }
+        </script>
+
+    </body>
+</html>
